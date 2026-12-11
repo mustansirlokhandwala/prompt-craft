@@ -1,0 +1,347 @@
+{
+  "attribution": "Color combinations inspired by Sanzo Wada's Haishoku Sokan (1933-1934) and traditional Japanese pigment pairings, adapted with accessible UI token roles.",
+  "palettes": [
+    {
+      "id": "kyoto-vermilion",
+      "name": "Kyoto Vermilion",
+      "mode": "light",
+      "mood": ["editorial", "bold", "warm"],
+      "best_for": ["portfolio", "blog", "publishing", "landing-page", "creative"],
+      "pigments": "Washi cream, sumi ink, shrine vermilion, pine shadow",
+      "wada_swatches": ["#F7F3EA", "#C83E2B", "#2C4A3E", "#1F1D1A"],
+      "tokens": {
+        "bg": "#F7F3EA",
+        "surface": "#EFE9DC",
+        "text": "#1F1D1A",
+        "muted": "#5E584F",
+        "accent": "#B83524",
+        "accent_text": "#FFFDF9",
+        "secondary": "#2C4A3E",
+        "border": "#D8D0C0"
+      }
+    },
+    {
+      "id": "matcha-washi",
+      "name": "Matcha & Washi",
+      "mode": "light",
+      "mood": ["calm", "nature", "minimal"],
+      "best_for": ["wellness", "notes", "productivity", "food", "health"],
+      "pigments": "Warm rice paper, stone matcha, cedar bark, persimmon earth",
+      "wada_swatches": ["#F6F4EC", "#4A6644", "#B55D35", "#242A22"],
+      "tokens": {
+        "bg": "#F6F4EC",
+        "surface": "#ECE9DC",
+        "text": "#242A22",
+        "muted": "#566052",
+        "accent": "#3E5A38",
+        "accent_text": "#FBFBF7",
+        "secondary": "#A84F2A",
+        "border": "#D5D1C0"
+      }
+    },
+    {
+      "id": "indigo-persimmon",
+      "name": "Indigo & Persimmon",
+      "mode": "light",
+      "mood": ["craft", "confident", "editorial"],
+      "best_for": ["saas", "finance", "ecommerce", "dashboard", "business"],
+      "pigments": "Bleached linen, deep aizome indigo, ripe persimmon, slate clay",
+      "wada_swatches": ["#F5F4F0", "#223A5E", "#C95B2B", "#1B2432"],
+      "tokens": {
+        "bg": "#F5F4F0",
+        "surface": "#EAE8E1",
+        "text": "#1B2432",
+        "muted": "#525D6E",
+        "accent": "#223A5E",
+        "accent_text": "#F9FAFB",
+        "secondary": "#B64D22",
+        "border": "#D2D0C7"
+      }
+    },
+    {
+      "id": "ochre-cypress",
+      "name": "Ochre & Cypress",
+      "mode": "light",
+      "mood": ["warm", "retro", "craft"],
+      "best_for": ["food", "coffee", "ecommerce", "maker", "music"],
+      "pigments": "Oat paper, roasted ochre, cypress green, espresso ink",
+      "wada_swatches": ["#F8F2E4", "#A46B1E", "#2F5249", "#282018"],
+      "tokens": {
+        "bg": "#F8F2E4",
+        "surface": "#EFE6D2",
+        "text": "#282018",
+        "muted": "#625546",
+        "accent": "#945E14",
+        "accent_text": "#FFFDF8",
+        "secondary": "#2F5249",
+        "border": "#DDD1B8"
+      }
+    },
+    {
+      "id": "plum-celadon",
+      "name": "Plum & Celadon",
+      "mode": "light",
+      "mood": ["refined", "editorial", "calm"],
+      "best_for": ["design", "fashion", "portfolio", "beauty", "journal"],
+      "pigments": "Silk mist, smoked plum, celadon glaze, charcoal ink",
+      "wada_swatches": ["#F6F4F2", "#6E2E4A", "#3F6B66", "#231E21"],
+      "tokens": {
+        "bg": "#F6F4F2",
+        "surface": "#ECE8E5",
+        "text": "#231E21",
+        "muted": "#5F555B",
+        "accent": "#6E2E4A",
+        "accent_text": "#FDF9FB",
+        "secondary": "#38625D",
+        "border": "#D6CEC9"
+      }
+    },
+    {
+      "id": "cobalt-citron",
+      "name": "Cobalt & Citron",
+      "mode": "light",
+      "mood": ["playful", "bold", "modern"],
+      "best_for": ["consumer-app", "social", "education", "creative", "startup"],
+      "pigments": "Chalk white, ruri cobalt, deep citron olive, midnight ink",
+      "wada_swatches": ["#F7F8F5", "#1F4B99", "#7C7418", "#18202E"],
+      "tokens": {
+        "bg": "#F7F8F5",
+        "surface": "#ECEEE8",
+        "text": "#18202E",
+        "muted": "#515A69",
+        "accent": "#1F4B99",
+        "accent_text": "#FFFFFF",
+        "secondary": "#6E6712",
+        "border": "#D3D7CE"
+      }
+    },
+    {
+      "id": "terracotta-teal",
+      "name": "Terracotta & Deep Teal",
+      "mode": "light",
+      "mood": ["warm", "vibrant", "human"],
+      "best_for": ["travel", "community", "events", "marketplace", "landing-page"],
+      "pigments": "Sandstone cream, bengara terracotta, deep teal, umber ink",
+      "wada_swatches": ["#FAF5EE", "#B84A32", "#1E5C63", "#261E1B"],
+      "tokens": {
+        "bg": "#FAF5EE",
+        "surface": "#F1E8DC",
+        "text": "#261E1B",
+        "muted": "#61544E",
+        "accent": "#AD422B",
+        "accent_text": "#FFFDFB",
+        "secondary": "#1E5C63",
+        "border": "#DFD2C2"
+      }
+    },
+    {
+      "id": "wisteria-slate",
+      "name": "Wisteria & Slate",
+      "mode": "light",
+      "mood": ["calm", "focus", "modern"],
+      "best_for": ["saas", "productivity", "ai-tool", "docs", "notes"],
+      "pigments": "Cool paper, fuji wisteria, slate ink, sage moss",
+      "wada_swatches": ["#F6F6F9", "#5B4B8A", "#3D6659", "#1E1F29"],
+      "tokens": {
+        "bg": "#F6F6F9",
+        "surface": "#EBEBF2",
+        "text": "#1E1F29",
+        "muted": "#555769",
+        "accent": "#554485",
+        "accent_text": "#FFFFFF",
+        "secondary": "#375F52",
+        "border": "#D4D4E0"
+      }
+    },
+    {
+      "id": "crimson-moss",
+      "name": "Crimson & Moss",
+      "mode": "light",
+      "mood": ["editorial", "luxury", "dramatic"],
+      "best_for": ["publishing", "culture", "wine", "architecture", "portfolio"],
+      "pigments": "Ivory cotton, enji crimson, deep moss, charcoal",
+      "wada_swatches": ["#F8F5F0", "#8F2434", "#445939", "#1E1C1A"],
+      "tokens": {
+        "bg": "#F8F5F0",
+        "surface": "#EEEAE2",
+        "text": "#1E1C1A",
+        "muted": "#5C564F",
+        "accent": "#8F2434",
+        "accent_text": "#FFFDFB",
+        "secondary": "#445939",
+        "border": "#D9D2C7"
+      }
+    },
+    {
+      "id": "bamboo-amber",
+      "name": "Bamboo & Amber",
+      "mode": "light",
+      "mood": ["fresh", "nature", "friendly"],
+      "best_for": ["fitness", "finance", "education", "habit-tracker", "health"],
+      "pigments": "Pale bamboo, forest teal, burnt amber, deep pine",
+      "wada_swatches": ["#F4F7F2", "#226352", "#AE5B1B", "#1A2923"],
+      "tokens": {
+        "bg": "#F4F7F2",
+        "surface": "#E7EFE4",
+        "text": "#1A2923",
+        "muted": "#4B5F56",
+        "accent": "#1F5D4D",
+        "accent_text": "#F9FCFA",
+        "secondary": "#A15216",
+        "border": "#CCD9C8"
+      }
+    },
+    {
+      "id": "sakura-sumi",
+      "name": "Sakura & Sumi",
+      "mode": "light",
+      "mood": ["soft", "warm", "minimal"],
+      "best_for": ["journal", "wellness", "creative", "personal-site", "social"],
+      "pigments": "Blush washi, deep rosewood, sumi black, olive bronze",
+      "wada_swatches": ["#FAF4F3", "#9E3B4D", "#5E5B32", "#231D1E"],
+      "tokens": {
+        "bg": "#FAF4F3",
+        "surface": "#F1E7E6",
+        "text": "#231D1E",
+        "muted": "#615456",
+        "accent": "#963547",
+        "accent_text": "#FFFDFD",
+        "secondary": "#57542D",
+        "border": "#DFCFD0"
+      }
+    },
+    {
+      "id": "harbor-rust",
+      "name": "Harbor & Rust",
+      "mode": "light",
+      "mood": ["technical", "crisp", "industrial"],
+      "best_for": ["developer-tool", "dashboard", "analytics", "saas", "logistics"],
+      "pigments": "Fog grey, deep harbor blue, iron rust, carbon ink",
+      "wada_swatches": ["#F3F5F7", "#1D4E6E", "#A94424", "#182026"],
+      "tokens": {
+        "bg": "#F3F5F7",
+        "surface": "#E6EBF0",
+        "text": "#182026",
+        "muted": "#4F5B66",
+        "accent": "#1D4E6E",
+        "accent_text": "#FFFFFF",
+        "secondary": "#A13E1F",
+        "border": "#CBD4DC"
+      }
+    },
+    {
+      "id": "sumi-gold",
+      "name": "Sumi & Yamabuki Gold",
+      "mode": "dark",
+      "mood": ["luxury", "editorial", "warm"],
+      "best_for": ["portfolio", "music", "finance", "media", "creative"],
+      "pigments": "Sumi charcoal, lacquer panel, yamabuki gold, celadon mist",
+      "wada_swatches": ["#161513", "#E8B04B", "#7FB5A4", "#F2EDE4"],
+      "tokens": {
+        "bg": "#161513",
+        "surface": "#22201C",
+        "text": "#F2EDE4",
+        "muted": "#B5ADA0",
+        "accent": "#E8B04B",
+        "accent_text": "#19150D",
+        "secondary": "#7FB5A4",
+        "border": "#36322C"
+      }
+    },
+    {
+      "id": "midnight-persimmon",
+      "name": "Midnight & Persimmon",
+      "mode": "dark",
+      "mood": ["bold", "modern", "energetic"],
+      "best_for": ["developer-tool", "gaming", "startup", "dashboard", "ai-tool"],
+      "pigments": "Midnight indigo, slate lacquer, persimmon glow, pale jade",
+      "wada_swatches": ["#131824", "#F07A48", "#6CC2B0", "#EEF2F7"],
+      "tokens": {
+        "bg": "#131824",
+        "surface": "#1D2434",
+        "text": "#EEF2F7",
+        "muted": "#A3B0C4",
+        "accent": "#F07A48",
+        "accent_text": "#1A120E",
+        "secondary": "#6CC2B0",
+        "border": "#2E384E"
+      }
+    },
+    {
+      "id": "pine-vermilion-dark",
+      "name": "Deep Pine & Vermilion",
+      "mode": "dark",
+      "mood": ["calm", "craft", "focus"],
+      "best_for": ["notes", "developer-tool", "writing", "analytics", "finance"],
+      "pigments": "Night pine, moss slate, warm vermilion, soft bamboo",
+      "wada_swatches": ["#131C19", "#EB6E54", "#C9B97A", "#ECF2EE"],
+      "tokens": {
+        "bg": "#131C19",
+        "surface": "#1D2A26",
+        "text": "#ECF2EE",
+        "muted": "#A4B5AC",
+        "accent": "#EB6E54",
+        "accent_text": "#1D100D",
+        "secondary": "#C9B97A",
+        "border": "#2E403A"
+      }
+    },
+    {
+      "id": "obsidian-celadon",
+      "name": "Obsidian & Celadon",
+      "mode": "dark",
+      "mood": ["minimal", "technical", "calm"],
+      "best_for": ["developer-tool", "saas", "ai-tool", "docs", "dashboard"],
+      "pigments": "Obsidian ink, gunmetal, celadon glaze, apricot sand",
+      "wada_swatches": ["#14171A", "#6BC2B3", "#E69E6C", "#ECF1F4"],
+      "tokens": {
+        "bg": "#14171A",
+        "surface": "#1E2328",
+        "text": "#ECF1F4",
+        "muted": "#A3B0BA",
+        "accent": "#6BC2B3",
+        "accent_text": "#0F1D1B",
+        "secondary": "#E69E6C",
+        "border": "#303840"
+      }
+    },
+    {
+      "id": "eggplant-ochre-dark",
+      "name": "Eggplant & Ochre",
+      "mode": "dark",
+      "mood": ["creative", "retro", "dramatic"],
+      "best_for": ["music", "media", "creative", "portfolio", "events"],
+      "pigments": "Nasu eggplant, plum shadow, warm ochre, blush pearl",
+      "wada_swatches": ["#1A1521", "#E7A94E", "#DF8EA6", "#F4EFF7"],
+      "tokens": {
+        "bg": "#1A1521",
+        "surface": "#251E30",
+        "text": "#F4EFF7",
+        "muted": "#B5A8C4",
+        "accent": "#E7A94E",
+        "accent_text": "#1C140A",
+        "secondary": "#DF8EA6",
+        "border": "#3A304A"
+      }
+    },
+    {
+      "id": "lacquer-crimson-dark",
+      "name": "Lacquer & Coral",
+      "mode": "dark",
+      "mood": ["bold", "luxury", "editorial"],
+      "best_for": ["media", "gaming", "fashion", "landing-page", "ecommerce"],
+      "pigments": "Black lacquer, smoked ash, coral vermilion, warm sand",
+      "wada_swatches": ["#171416", "#F06B66", "#D9B982", "#F5F0F0"],
+      "tokens": {
+        "bg": "#171416",
+        "surface": "#241E22",
+        "text": "#F5F0F0",
+        "muted": "#B8AAB0",
+        "accent": "#F06B66",
+        "accent_text": "#1F0E0E",
+        "secondary": "#D9B982",
+        "border": "#3A3036"
+      }
+    }
+  ]
+}
