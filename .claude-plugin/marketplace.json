@@ -5,7 +5,7 @@
     {
       "name": "prompt-craft",
       "source": "./",
-      "description": "Seven skills: prompt-improver, token-budget, idea-shaper, design-brief, clear-writer, market-fit-check and usecase-tests."
+      "description": "Eight skills: prompt-improver, token-budget, idea-shaper, design-brief, palette-swap, clear-writer, market-fit-check and usecase-tests."
     }
   ]
 }

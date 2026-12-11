@@ -1,31 +1,48 @@
 # prompt-craft
 
-Skills for working smarter with AI in Claude Code, Claude.ai and Antigravity. Fix weak prompts, budget tokens, shape rough ideas, design well without design skills, write clear replies, test real use cases and check market fit before you build.
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Skills: 8](https://img.shields.io/badge/skills-8-brightgreen.svg)](#skills)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-informational.svg)](#before-you-use-it)
 
-| Skill | What it does |
-|---|---|
-| [`prompt-improver`](skills/prompt-improver/SKILL.md) | Finds the real intent, fills the missing pieces, rewrites the prompt for accuracy and efficiency, and explains each change so you learn. |
-| [`token-budget`](skills/token-budget/SKILL.md) | Estimates tokens in and out, warns before a task goes over budget, and suggests cheaper ways to get the same result. |
-| [`idea-shaper`](skills/idea-shaper/SKILL.md) | Turns a rough idea you can't quite explain into a one-page concept and a ready-to-use prompt, one easy question at a time. |
-| [`design-brief`](skills/design-brief/SKILL.md) | Professional-looking results without design skills: offers 3 directions, turns your pick into exact colors, fonts and layout, then checks the result. |
-| [`clear-writer`](skills/clear-writer/SKILL.md) | Turns rough notes or broken English into a short, direct reply that sounds human, not like AI. |
-| [`market-fit-check`](skills/market-fit-check/SKILL.md) | Before you build: finds what already exists and how to stand out, sizes who would use it, and checks whether you're solving for the 80% or the 20%. Ends with a build / rethink verdict, with sources. **Runs only when you ask for it.** |
-| [`usecase-tests`](skills/usecase-tests/SKILL.md) | Before code is submitted: writes tests from what the code should do (not what it does), breaks the code on purpose to prove the tests catch bugs, and reports coverage. |
+Agent skills for **Claude Code, Antigravity, Codex, Cursor, Gemini CLI, and Claude.ai**. Turn rough ideas into specs, validate market fit, write tighter agentic prompts, budget context tokens, design and restyle vibe-coded apps with Japanese color palettes, write human replies, and ship real use-case tests.
+
+```mermaid
+flowchart LR
+  A["Rough idea<br/><b>idea-shaper</b>"] --> B["Worth building?<br/><b>market-fit-check</b>"]
+  B --> C["Tight task & budget<br/><b>prompt-improver</b> · <b>token-budget</b>"]
+  C --> D["Build or restyle UI<br/><b>design-brief</b> · <b>palette-swap</b>"]
+  D --> E["Prove it works<br/><b>usecase-tests</b>"]
+```
+
+*(Need to write an email, Slack update, or PR comment at any step? Use **`clear-writer`**.)*
+
+## Skills
+
+| Skill | Stage | What it does |
+|---|---|---|
+| [`idea-shaper`](skills/idea-shaper/SKILL.md) | Think | Turns a rough idea you can't quite explain into a one-page concept and a ready-to-use prompt, one easy question at a time. |
+| [`market-fit-check`](skills/market-fit-check/SKILL.md) | Validate | Before you build: finds what already exists and how to stand out, sizes who would use it, and checks 80% core vs. 20% edge cases. **Runs only when you ask for it.** |
+| [`prompt-improver`](skills/prompt-improver/SKILL.md) | Direct | Finds the real intent, fills missing pieces (including agentic scope & verification checks), rewrites the prompt for accuracy and efficiency, and explains why. |
+| [`token-budget`](skills/token-budget/SKILL.md) | Budget | Estimates tokens in and out, warns before a prompt or agent loop blows past budget, and suggests concrete context-saving cuts. |
+| [`design-brief`](skills/design-brief/SKILL.md) | Design | New UI without design skills: offers 3 directions, turns your pick into exact colors, fonts and layout, then checks the result. |
+| [`palette-swap`](skills/palette-swap/SKILL.md) | Restyle | UX color inspector for vibe-coded apps and websites: audits muted or default AI blues/grays, recommends curated Japanese color-book palettes (inspired by Sanzo Wada), and swaps the theme cleanly with WCAG contrast checks. |
+| [`usecase-tests`](skills/usecase-tests/SKILL.md) | Verify | Before code is submitted: writes tests from what the code should do (not what it does), breaks the code on purpose to prove the tests catch bugs, and reports coverage. |
+| [`clear-writer`](skills/clear-writer/SKILL.md) | Communicate | Turns rough notes or broken English into a short, direct reply that sounds human, not like AI. |
 
 ## Install
 
-**One command for Claude Code and Antigravity** (macOS and Linux):
+**One command for Claude Code, Antigravity, and `~/.agents/skills`** (macOS and Linux):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/mustansirlokhandwala/prompt-craft/main/install.sh | bash
 ```
 
 It sets up every tool it finds:
-- links the skills into `~/.claude/skills/` and Antigravity's skills folder;
+- links the skills into `~/.claude/skills/`, Antigravity's skills folder, and `~/.agents/skills/` (Codex, Cursor, Gemini CLI, and other Agent Skills tools);
 - adds the always-on rules to `~/.claude/CLAUDE.md` and `~/.gemini/GEMINI.md`, inside a marked block, without touching anything else in those files (it backs each file up once first);
 - never replaces a skill of yours that has the same name.
 
-Run the same command again to update. To set up only one tool, add `-s -- --claude` or `-s -- --antigravity` to the end of the command.
+Run the same command again to update. To set up only one tool, add `-s -- --claude`, `-s -- --antigravity`, or `-s -- --agents` to the end of the command.
 
 **Uninstall:**
 
@@ -60,6 +77,7 @@ Just ask:
 - "How many tokens will this take?" (with files attached)
 - "I have an idea for an app but I can't explain it"
 - "Make me a landing page for my bakery" or "my slides look amateur"
+- "My app looks too generic and blue — inspect it and swap the color palette"
 - "/market-fit-check an app for splitting rent between roommates"
 - "Reply to this client: sorry we're late, can deliver Thursday"
 
@@ -143,16 +161,38 @@ Must work on: phones first. [ASSUMED: most visitors find you on Google Maps]
 
 The brief is ~230 tokens longer than the request. What it replaces is the back-and-forth of "make it less generic", where each round regenerates the whole page. Every text color passes the 4.5:1 contrast check against the background (lowest: the accent at 4.5:1), and the `{{...}}` slots are facts only the owner has, so the model can't make them up.
 
+### palette-swap
+
+Before: a vibe-coded React/Tailwind app using default `bg-blue-500`, `text-slate-500`, and `from-indigo-500` gradients.
+
+Step 1 (`palette_tool.py scan .`) flags the generic defaults automatically, and Step 2 offers 3 Sanzo Wada–inspired palettes (`Kyoto Vermilion`, `Matcha & Washi`, `Sumi & Yamabuki Gold`). After the user picks **A (`kyoto-vermilion`)**, Step 3 exports and wires semantic tokens:
+
+```css
+/* Kyoto Vermilion (light) — Washi cream, sumi ink, shrine vermilion, pine shadow */
+:root {
+  --color-bg: #F7F3EA;
+  --color-surface: #EFE9DC;
+  --color-text: #1F1D1A;
+  --color-muted: #5E584F;
+  --color-accent: #B83524;
+  --color-accent-text: #FFFDF9;
+  --color-secondary: #2C4A3E;
+  --color-border: #D8D0C0;
+}
+```
+
+Every bundled palette (12 light, 6 dark) is mathematically verified by `palette_tool.py audit --all` to pass WCAG AA contrast (lowest check across all 18 palettes: `4.68:1`), and supports exporting to CSS, Tailwind v4 `@theme`, SwiftUI, Flutter, or JSON.
+
 ## Token footprint
 
 Installed skills aren't free: the agent keeps each skill's name and description in context in every session, and reads the full skill only when a request matches it. Here's what prompt-craft costs, measured with the same estimator:
 
 | What | When it loads | Tokens |
 |---|---|---|
-| Always-on rules | Every session (if you use them) | ~306 |
-| 7 skill names and descriptions | Every session | ~844 |
-| **Standing cost** | **Every session** | **~1,150** |
-| One full skill | Only when a request matches it | ~800–1,700 (prompt-improver ~1,365) |
+| Always-on rules | Every session (if you use them) | ~319 |
+| 8 skill names and descriptions | Every session | ~947 |
+| **Standing cost** | **Every session** | **~1,266** |
+| One full skill | Only when a request matches it | ~830–1,720 (`palette-swap` ~1,156) |
 
 To check it yourself:
 

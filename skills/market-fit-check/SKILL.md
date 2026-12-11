@@ -13,7 +13,7 @@ Answer one question with evidence: **should this be built, and in what form?** E
 - Write the idea in one line: "<who> can <do what> so that <benefit>". If you can't, use the `idea-shaper` skill first.
 - Choose a depth and tell the user what it will cost before starting:
   - **Quick scan**: about 10 searches, the top 5 competitors and rough numbers. Usually 30–60k tokens.
-  - **Deep dive**: 25+ searches, reading reviews and sizing each user group. Usually 150k+ tokens. Ask the user before starting one.
+  - **Deep dive**: 25+ searches, reading reviews and sizing each user group. Usually 150k+ tokens. Ask the user before starting one, and delegate competitor/review sweeps to parallel subagents if available so raw search output stays out of the main thread.
 - If the user only gave the idea, run a quick scan. If web search isn't available, say so: work only from what the user provides and mark everything else as unverified.
 
 ## Part A: Market research

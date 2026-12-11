@@ -89,6 +89,15 @@ class InstallTest(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assert_skills_linked(".gemini/config/skills")
 
+    def test_agents_flag_links_and_unlinks_open_agent_skills_dir(self):
+        r = self.run_installer("--agents")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assert_skills_linked(".agents/skills")
+        r_un = self.run_installer("--agents", "--uninstall")
+        self.assertEqual(r_un.returncode, 0, r_un.stderr)
+        for s in SKILLS:
+            self.assertFalse(os.path.lexists(self.path(".agents/skills", s)))
+
     def test_uses_older_antigravity_skills_folder_when_that_is_what_exists(self):
         self.make(".gemini/antigravity")
         self.run_installer()

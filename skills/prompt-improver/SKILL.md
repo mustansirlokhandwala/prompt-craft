@@ -32,6 +32,11 @@ Check the prompt against this list. Each missing item is a reason the model will
 | Success criteria | What makes the answer correct or complete? |
 | Examples | Would one input→output example remove ambiguity? |
 
+For **agentic tasks** (coding agents, tool loops, multi-file edits), also check:
+- **Scope & guardrails:** which files/folders to touch, and what *not* to change.
+- **Verification:** the exact command or check the agent must run to prove it's done (tests, build, typecheck, screenshot).
+- **Stop condition:** when to stop and ask instead of guessing (destructive actions, schema/API changes, ambiguous requirements).
+
 ## Step 3: Fill the gaps
 
 - Infer what you safely can from the prompt, the conversation and common sense. Mark each inference in the rewrite as `[ASSUMED: ...]` so the user can correct it.

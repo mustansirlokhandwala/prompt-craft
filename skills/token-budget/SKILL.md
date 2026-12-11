@@ -13,7 +13,7 @@ Estimate input tokens:
 
 - For text in the conversation: characters ÷ 4 (English prose and code; roughly 0.75 words per token).
 - For files: run `python3 scripts/estimate_tokens.py <files...>` from this skill's folder. Add `--budget N` to compare against a limit.
-- For exact counts, the Claude API offers a token-counting endpoint; the estimate is enough for warnings.
+- For exact counts, use your model provider's token-counting API; the estimate is enough for warnings.
 
 Estimate output tokens from what the prompt asks for:
 
@@ -50,13 +50,13 @@ Cheaper option: <one concrete change> → ~<new total>k.
 
 Pick only the ones that apply:
 
-1. **Send less context.** Only the relevant function, section or rows — not the whole file, document or dataset.
-2. **Ask for less output.** "Return only the diff", "top 5", "under 200 words", "no explanation".
-3. **Don't repeat yourself.** Refer to earlier text instead of re-pasting it; start a fresh conversation when the old context is no longer needed.
-4. **Batch questions.** One prompt with three questions costs less than three prompts that each re-send the context.
-5. **Keep the stable part first.** Fixed instructions and reference docs at the top let prompt caching reuse them cheaply.
-6. **Right-size the model.** Simple extraction, formatting or classification rarely needs the largest model.
-7. **Summarize, then work.** For huge inputs, summarize once and work from the summary.
+1. **Send less context.** Pass only the relevant function, line range, or `grep` matches — not whole files or full build logs.
+2. **Ask for less output.** "Return only the diff", "top 5", "under 200 words", "code only".
+3. **Isolate noisy work in subagents.** Delegate broad codebase searches, log triage, or multi-site research to a subagent so only the short summary enters your main thread.
+4. **Compact or reset between tasks.** Long agentic threads re-send every past turn and tool output on every step. Compact or start a fresh session when switching tasks.
+5. **Batch questions and tool calls.** One message with three questions (or parallel reads) costs far less than three sequential round-trips.
+6. **Keep the stable prefix first.** Put fixed instructions and reference docs at the top so prompt caching reuses them cheaply.
+7. **Right-size the model.** Simple extraction, formatting, or search rarely needs the largest reasoning model.
 
 ## Rules
 

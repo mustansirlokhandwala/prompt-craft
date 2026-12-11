@@ -1,14 +1,16 @@
 {
   "name": "prompt-craft",
-  "version": "0.3.0",
-  "description": "Fix weak prompts, budget tokens, shape rough ideas, design well without design skills, write clear replies, test real use cases with coverage, and check market fit before you build.",
+  "version": "0.4.0",
+  "description": "Eight agentic skills: fix weak prompts, budget tokens, shape rough ideas, design well without design skills, swap app color themes with Japanese palettes, write clear replies, test real use cases with coverage, and check market fit before you build.",
   "author": {
     "name": "mustansirlokhandwala"
   },
   "license": "MIT",
   "keywords": [
     "prompt-engineering",
+    "agent-skills",
     "tokens",
+    "color-palette",
     "skills"
   ]
 }

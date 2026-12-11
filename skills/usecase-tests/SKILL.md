@@ -42,6 +42,7 @@ Never do these to get to green:
 - weaken an assertion
 - copy the actual output into the expectation
 - skip, comment out or delete a failing test
+- silence typechecks or linters (`@ts-ignore`, `noqa`, `eslint-disable`)
 - add code paths that exist only for tests
 
 ## Step 4: Prove the tests can catch a bug
@@ -53,7 +54,7 @@ A test that can't fail is worthless. For each important behavior, make **one del
 - return early or return a default value
 - delete the line that saves or validates
 
-If nothing fails, the test is missing or too weak: add or strengthen it. Always restore the code, and re-run the tests to confirm they are green.
+If nothing fails, the test is missing or too weak: add or strengthen it. Always restore the code, and re-run the full relevant test suite (not just the new test) to confirm everything stays green.
 
 ## Step 5: Measure coverage
 

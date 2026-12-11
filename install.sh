@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Install or uninstall prompt-craft for Claude Code and Antigravity (macOS and Linux).
+# Install or uninstall prompt-craft for Claude Code, Antigravity, and ~/.agents/skills (macOS and Linux).
 #
 #   curl -fsSL https://raw.githubusercontent.com/mustansirlokhandwala/prompt-craft/main/install.sh | bash
-#   ./install.sh [--claude] [--antigravity] [--uninstall]
+#   ./install.sh [--claude] [--antigravity] [--agents] [--uninstall]
 #
 # With no tool flags it sets up every tool it finds. Skills are symlinked, so
 # re-running the installer (or `git pull` in the source folder) updates them.
@@ -12,17 +12,18 @@ REPO_URL="https://github.com/mustansirlokhandwala/prompt-craft.git"
 START="<!-- prompt-craft:start -->"
 END="<!-- prompt-craft:end -->"
 
-want_claude=0 want_ag=0 uninstall=0
+want_claude=0 want_ag=0 want_agents=0 uninstall=0
 for arg in "$@"; do
   case "$arg" in
     --claude) want_claude=1 ;;
     --antigravity) want_ag=1 ;;
+    --agents) want_agents=1 ;;
     --uninstall) uninstall=1 ;;
     -h|--help) sed -n '2,8p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "unknown option: $arg (try --help)" >&2; exit 2 ;;
   esac
 done
-explicit=$((want_claude + want_ag))
+explicit=$((want_claude + want_ag + want_agents))
 
 # Source folder: this clone if the script lives in one, otherwise a managed clone.
 here="$(cd "$(dirname "${BASH_SOURCE[0]:-.}")" 2>/dev/null && pwd || echo .)"
@@ -105,8 +106,19 @@ if [ "$want_ag" -eq 1 ] || { [ "$explicit" -eq 0 ] && [ -d "$HOME/.gemini" ]; };
   fi
 fi
 
+if [ "$want_agents" -eq 1 ] || { [ "$explicit" -eq 0 ] && [ -d "$HOME/.agents" ]; }; then
+  did=1
+  if [ "$uninstall" -eq 1 ]; then
+    unlink_skills "$HOME/.agents/skills"
+    echo "Agents (~/.agents/skills): removed"
+  else
+    link_skills "$HOME/.agents/skills"
+    echo "Agents: skills in ~/.agents/skills (works with Codex, Cursor, Gemini CLI, and other Agent Skills tools)"
+  fi
+fi
+
 if [ "$did" -eq 0 ]; then
-  echo "No Claude Code (~/.claude) or Antigravity (~/.gemini) found. Use --claude or --antigravity to set one up anyway." >&2
+  echo "No Claude Code (~/.claude), Antigravity (~/.gemini), or ~/.agents found. Use --claude, --antigravity, or --agents to set one up anyway." >&2
   exit 1
 fi
 if [ "$uninstall" -eq 1 ] && [ "$SRC" = "${PROMPT_CRAFT_HOME:-$HOME/.prompt-craft}" ] && [ -d "$SRC" ]; then

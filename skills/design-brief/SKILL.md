@@ -5,7 +5,7 @@ description: Gives people without design training professional-looking results. 
 
 # Design Brief
 
-Most bad AI-made design comes from a vague request, not a weak model. Don't make the user design: offer choices they can react to, then turn their pick into exact specs.
+Most bad AI-made design comes from a vague request, not a weak model. Don't make the user design: offer choices they can react to, then turn their pick into exact specs. (If the app or site already exists and only needs its colors/theme overhauled, use `palette-swap` instead.)
 
 ## Step 1: Pin the basics
 
@@ -40,7 +40,7 @@ The user picks a letter, mixes them ("A with C's colors"), or says "you choose".
 
 ## Step 4: Write the brief as a prompt
 
-Output the brief so it can be pasted into Claude, Antigravity or an image tool:
+Output the brief so it can be pasted into any coding agent (Claude Code, Antigravity, Codex, Cursor) or image tool:
 
 ```
 Create <deliverable> for <audience>. Goal: <what they should do or feel>.
@@ -67,7 +67,7 @@ Check every item. Fix anything that fails, then deliver:
 - [ ] Everything aligns to the grid; spacing uses the spacing unit
 - [ ] Real content, no placeholders; headings say something specific
 - [ ] Enough whitespace; nothing crowds the edges
-- [ ] Works at the target size (phone width for web, back-of-room for slides)
+- [ ] Works at the target size (phone width for web, back-of-room for slides); if building live UI with an agent, verify it in a real browser or screenshot rather than guessing from code
 - [ ] Doesn't look like a template: at least one deliberate, distinctive choice
 
 Tell the user in one line which direction you used, and give them one tweak to try ("For more energy, swap the accent to <hex>").

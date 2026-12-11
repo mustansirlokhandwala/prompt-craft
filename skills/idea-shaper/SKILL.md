@@ -64,7 +64,7 @@ If the user says "you decide" or "skip", pick a sensible answer, mark it `[ASSUM
 
 ## Step 4: Hand over a prompt
 
-Finish with a ready-to-copy prompt that builds the next thing the user needs — a landing page, a spec, a pitch deck, a first draft. Apply the `prompt-improver` format: intent, context from the one-pager, constraints and output format. If the next thing is visual, hand off to the `design-brief` skill instead.
+Finish with a ready-to-copy prompt (or starter spec) that builds the next thing the user needs — a landing page, an MVP spec, a pitch deck, or a first build. Apply the `prompt-improver` format: intent, context from the one-pager, constraints, verification check, and output format. Suggest the right next skill when it fits: `market-fit-check` to validate demand before coding, or `design-brief` if the next step is visual.
 
 ## Keep it cheap
 
