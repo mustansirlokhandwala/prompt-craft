@@ -1,78 +1,77 @@
 ---
 name: usecase-tests
-description: Writes and verifies tests that check what the code is supposed to do (the use case), not what it currently happens to do, proves the tests can catch a bug, and reports code coverage. Use whenever code is about to be submitted, committed or opened as a pull request; when the user asks to add, write, fix or review tests; when they ask for test or code coverage; or when a test was changed just to make it pass.
+description: Writes and verifies tests from the use case (not implementation details), proves tests catch bugs via safe mutation checks, and reports branch coverage. Use before committing or opening a PR, when writing/fixing/reviewing tests, or when asked for coverage. Do not use for non-code prompts or UI styling checks.
 ---
 
 # Use-Case Tests
 
-A test that was written by reading the code will pass even when the code is wrong. Tests come from the **use case**: what a user or caller needs to happen. The code is what's being checked.
+A test written by mirroring the implementation passes even when the code is wrong. Tests come from the **use case** — what a user or caller requires. The code is what's being checked.
 
-## Step 1: List the use cases before reading the code
+## Step 1: Define use cases from the spec & public interface
 
-From the request, spec, issue, docs or function name — **not the implementation** — list the behaviors:
+Inspect the **request, spec, docs, types, and public function signatures** — do **not** read internal branching logic to copy expected outputs. List the behaviors first:
 
 ```
 Use case: <who> <does what> → <expected result>
 - Happy path: <normal input> → <result>
-- Edge: <empty, zero, one, maximum, boundary value, unicode, duplicates> → <result>
-- Error: <invalid or missing input, failure of a dependency> → <error or fallback>
+- Edge: <empty, zero, one, boundary, rounding, unicode, duplicates, concurrency/idempotency> → <result>
+- Error: <invalid/missing input, dependency/timeout failure> → <error or fallback>
 ```
 
-Work out each **expected value independently**: by hand, from the spec, or from a known real-world example. Never run the code and copy its output into the assertion.
+- **Bug-fix rule (Red → Green):** When fixing an existing bug, write a reproducing test that **fails** against the current code *before* changing the implementation.
+- Work out each **expected value independently** (by hand, spec, or real example). Never run the code and paste its output into the assertion.
+- If expected behavior is ambiguous, ask **one** question with your best guess instead of reading the implementation to guess silently.
 
-If the expected behavior is unclear, ask the user one question with your best guess. Don't guess silently by reading the code.
+## Step 2: Write clean, deterministic tests
 
-## Step 2: Write the tests
+- Name each test after the behavior: `test_rejects_expired_coupon`, not `test_apply_2`.
+- Test through the **public interface**: inputs in, return values and observable side effects out.
+- Assert exact results rather than loose checks (`assert result`, `is not None`) or brittle internal call counts.
+- **Keep tests deterministic and isolated:** inject or freeze clocks/timezones and random seeds, use temp directories/in-memory stores, never hit live networks, and never rely on wall-clock `sleep()` or test execution order.
+- Mock only boundaries you don't own or can't run locally (external APIs, clock, payments).
+- Match the repository's existing test framework, folder layout, and style.
 
-- Each test is named after a behavior: `test_rejects_expired_coupon`, not `test_apply_2`.
-- Test through the public interface: inputs in, results and side effects out.
-- Assert on **results** — the return value, saved data, visible output — rather than on internal calls. Mock only what you don't own or can't run (network, clock, payments).
-- Put one behavior in each test, with an exact expected value. Avoid loose assertions like `assert result` or `is not None`.
-- Use the project's existing test framework, folder and style.
+## Step 3: Run tests and triage failures honestly
 
-## Step 3: Run them and read the failures honestly
+When a test fails, judge against the **use case**, never the code:
 
-When a test fails, decide by checking the use case, never the code:
+- **Code is wrong** → fix the code.
+- **Test misunderstood the use case** → fix the test and note why in one line.
+- **Spec is unclear** → ask the user.
 
-- **The code is wrong** → fix the code.
-- **The test misunderstood the use case** → fix the test, and say why in one line.
-- **It's unclear** → ask the user.
+Never do these to force green:
+- weaken an assertion or copy actual output into the expectation
+- skip, comment out, or delete a failing test
+- silence typechecks/linters (`@ts-ignore`, `noqa`, `eslint-disable`)
+- add test-only branches to production code
 
-Never do these to get to green:
-- weaken an assertion
-- copy the actual output into the expectation
-- skip, comment out or delete a failing test
-- silence typechecks or linters (`@ts-ignore`, `noqa`, `eslint-disable`)
-- add code paths that exist only for tests
+## Step 4: Prove tests catch real bugs (safe mutation check)
 
-## Step 4: Prove the tests can catch a bug
+A test that cannot fail proves nothing.
 
-A test that can't fail is worthless. For each important behavior, make **one deliberate small break** in the code and confirm a test fails. Then undo it. Example breaks:
+- **If a mutation runner is already installed** (`mutmut`, `stryker`, `cargo-mutants`), run it on the changed module.
+- **Otherwise, perform 1–3 targeted manual breaks with strict rollback hygiene:**
+  1. Check `git status` / note exact line before editing so you never lose unrelated edits.
+  2. Introduce **one small realistic break** in production code (flip `>` to `>=` or `and` to `or`, off-by-one, drop a validation/save line, return early).
+  3. Confirm at least one test **fails**. If all pass, strengthen or add the missing test.
+  4. Immediately undo the break and verify with `git diff` that **zero deliberate breaks remain**.
+  5. Re-run the full relevant test suite (not just the new test) to confirm everything stays green.
 
-- flip a condition (`>` to `>=`, `and` to `or`)
-- an off-by-one error
-- return early or return a default value
-- delete the line that saves or validates
+## Step 5: Measure branch coverage
 
-If nothing fails, the test is missing or too weak: add or strengthen it. Always restore the code, and re-run the full relevant test suite (not just the new test) to confirm everything stays green.
-
-## Step 5: Measure coverage
-
-Use the project's existing coverage tool. If it has none, use the standard one for the language:
+Use the project's existing coverage tool, or the language standard:
 
 | Language | Command |
 |---|---|
-| Python | `pytest --cov=<package> --cov-branch --cov-report=term-missing`, or `coverage run --branch -m unittest && coverage report -m` |
-| JavaScript/TypeScript | `npx vitest run --coverage` or `npx jest --coverage` |
+| Python | `pytest --cov=<pkg> --cov-branch --cov-report=term-missing` or `coverage run --branch -m unittest && coverage report -m` |
+| JS / TS | `npx vitest run --coverage` or `npx jest --coverage` |
 | Go | `go test -cover ./...` |
 | Rust | `cargo llvm-cov` |
-| Java/Kotlin | JaCoCo through Gradle or Maven |
+| Java / Kotlin | JaCoCo via Gradle or Maven |
 
-Report **line and branch coverage for the changed files**. Coverage shows what never ran; it doesn't prove correctness. Turn every uncovered line into a question: "Which use case runs this line?" Then either test that use case or delete the dead code.
+Report **line and branch coverage on changed files**. Default target is **≥ 80% branch coverage on changed logic** (unless the repo specifies another threshold). Treat every uncovered branch as a question: *"Which real use case hits this?"* — test it or remove dead code. Don't pad coverage with meaningless assertions on pure config/wiring boilerplate.
 
-The default target is **80% branch coverage on changed code**, unless the project sets its own. Don't write tests that run lines without checking anything, just to raise the number.
-
-If no coverage tool is installed, say so and give the install command. Don't add a dependency without asking the user.
+If no coverage tool is installed, say so and share the install command — don't add dependencies without asking.
 
 ## Step 6: Report
 
@@ -82,7 +81,7 @@ If no coverage tool is installed, say so and give the install command. Don't add
 |---|---|---|
 | <behavior> | <test name> | ✅ / ❌ |
 
-**Bug check:** <n> deliberate breaks, <n> caught. <any that weren't, and the fix>
+**Bug check:** <n> deliberate breaks (or mutation run), <n> caught; working tree verified clean.
 **Coverage (changed files):** lines <x>%, branches <y>%. Untested: <use cases, not line numbers>
 **Changed to pass:** <code fixes made, test fixes and why, or "none">
 ```

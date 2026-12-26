@@ -142,6 +142,38 @@ class InstallTest(unittest.TestCase):
         self.run_installer("--claude", "--uninstall")
         self.assertTrue(os.path.isdir(self.path(".claude/skills/clear-writer")))
 
+    def test_repeated_install_uninstall_does_not_accumulate_blank_lines(self):
+        self.make(".claude")
+        with open(self.path(".claude/CLAUDE.md"), "w") as f:
+            f.write("Keep this line.\n")
+        for _ in range(3):
+            self.run_installer("--claude")
+            self.run_installer("--claude", "--uninstall")
+        self.assertEqual(self.read(".claude/CLAUDE.md"), "Keep this line.\n")
+
+    # --- doctor ---
+
+    def test_doctor_reports_linked_skills_and_rules(self):
+        self.make(".claude", ".gemini/config")
+        self.run_installer()
+        r = self.run_installer("--doctor")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn(f"skills: {len(SKILLS)} linked (0 broken) | rules: installed", r.stdout)
+
+    def test_doctor_warns_on_duplicate_claude_plugin_install(self):
+        self.make(".claude/plugins")
+        with open(self.path(".claude/plugins/installed_plugins.json"), "w") as f:
+            f.write('{"plugins": ["prompt-craft@prompt-craft"]}\n')
+        self.run_installer("--claude")
+        r = self.run_installer("--doctor")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("WARNING: Both the Claude Code plugin AND installer rules", r.stderr)
+
+    def test_rejects_conflicting_uninstall_and_doctor_flags(self):
+        r = self.run_installer("--uninstall", "--doctor")
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("cannot be combined", r.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

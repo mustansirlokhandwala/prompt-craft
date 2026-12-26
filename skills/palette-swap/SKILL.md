@@ -1,78 +1,77 @@
 ---
 name: palette-swap
-description: Acts as a UX color inspector for vibe-coded apps and websites, recommends curated Japanese color-book palettes inspired by Sanzo Wada's Haishoku Sokan, and swaps the entire project theme cleanly with WCAG contrast checks. Use when an app or site looks muted, generic, or stuck in default AI blues and grays, or when the user wants to restyle, retheme, or swap colors across a codebase.
+description: UX color inspector for vibe-coded apps and websites: audits generic AI blues/grays, recommends paired WCAG-checked Japanese color-book palettes (Sanzo Wada), and swaps theme tokens across CSS, Tailwind, shadcn/ui, SwiftUI, or Flutter. Do not use to design a brand-new layout from scratch (use design-brief).
 ---
 
 # Palette Swap
 
-Vibe-coded apps almost always default to the same muted grays, Tailwind blues, and purple gradients. Inspect the codebase like a UX designer, offer three distinct Japanese color-book palettes (inspired by Sanzo Wada's *Haishoku Sōkan*), and apply the user's pick cleanly across every surface, state, and token.
+Vibe-coded apps default to muted grays, Tailwind blues, and purple gradients. Inspect the codebase like a UX designer, offer three distinct Japanese color-book palettes (inspired by Sanzo Wada's *Haishoku Sōkan*), and swap the theme cleanly across every surface, state, and token.
+
+> **Script path:** Resolve `palette_tool.py` relative to **this skill's directory** (`<skill-dir>/scripts/palette_tool.py`, e.g. `${CLAUDE_SKILL_DIR}/scripts/palette_tool.py` or the folder where you read this `SKILL.md`), not the user's project CWD.
 
 ## Step 1: Inspect the codebase as a UX auditor
 
-Run the inspector script from this skill's folder on the project root:
+Run the inspector on the project root (pass `--include-ext .py` only for Python UI apps like Streamlit/Dash/Tkinter):
 
 ```bash
-python3 scripts/palette_tool.py scan <project-dir>
+python3 <skill-dir>/scripts/palette_tool.py scan <project-dir>
 ```
 
-Note in 3–4 short bullets:
-- **Stack & theme setup:** CSS variables, Tailwind (`@theme` / `tailwind.config`), SCSS, SwiftUI, Flutter, or scattered inline colors.
-- **Current look:** dominant colors, light/dark mode, and any "vibe-coded defaults" (generic blue buttons, low-contrast gray text, clashing gradients).
-- **App domain & audience:** what the app does and what mood fits it (inferred from copy, routes, and components — don't ask what you can read).
+Summarize in 3–4 short bullets:
+- **Stack & theme setup:** CSS vars, Tailwind v3/v4, shadcn/ui HSL vars, SCSS, SwiftUI, Flutter, or scattered inline colors.
+- **Current look:** dominant colors, light/dark mode, and detected defaults (Tailwind blue/indigo/purple, shadcn default slate, hardcoded hexes).
+- **App domain & audience:** inferred from copy, routes, and components — don't ask what you can read.
 
 ## Step 2: Recommend 3 Japanese color-book palettes
 
-List matching palettes from `palettes.json`:
+List matching palettes from `palettes.json` (add `--swatches` when printing to a color terminal):
 
 ```bash
-python3 scripts/palette_tool.py list [--mode light|dark] [--mood <tag>] [--for <domain>]
+python3 <skill-dir>/scripts/palette_tool.py list [--mode light|dark] [--mood <tag>] [--for <domain>]
 ```
 
 Present **3 contrasting picks** (A, B, C) from `palettes.json` that suit the app, and recommend one:
 
-> **A. Kyoto Vermilion** (`kyoto-vermilion`, light) — Washi cream `#F7F3EA`, sumi ink `#1F1D1A`, shrine vermilion `#B83524`, pine `#2C4A3E`. Editorial, confident, high contrast.
+> **A. Kyoto Vermilion** (`kyoto-vermilion`, light · dark pair: `pine-vermilion-dark`) — Washi cream `#F7F3EA`, sumi ink `#1F1D1A`, shrine vermilion `#B83524`, pine `#2C4A3E`. Editorial, confident, high contrast.
 > **B. Matcha & Washi** (`matcha-washi`, light) — Rice paper `#F6F4EC`, stone matcha `#3E5A38`, persimmon `#A84F2A`. Calm, grounded, easy on the eyes.
 > **C. Sumi & Yamabuki Gold** (`sumi-gold`, dark) — Sumi charcoal `#161513`, yamabuki gold `#E8B04B`, celadon `#7FB5A4`. Warm, focused dark mode.
 >
-> **Recommendation:** **A** — fits a content-first app and replaces the washed-out blue buttons with a clear focal accent.
+> **Recommendation:** **A** — fits a content-first app and replaces washed-out blue buttons with a clear focal accent.
 
-The user picks a letter, asks for dark/light mode, or says "you choose".
+The user picks a letter, asks for dark/light/both, or says "you choose". To give the user a quick browser swatch sheet, run `python3 <skill-dir>/scripts/palette_tool.py preview --output <tmp-html>`.
 
 ## Step 3: Swap the theme systematically
 
-Export the chosen palette in the project's native format:
+Export the chosen palette (including WCAG-verified derived `accent_hover`, `focus_ring`, `success`, `warning`, and `error` tokens) in the project's native format:
 
 ```bash
-python3 scripts/palette_tool.py show <palette-id> --format css|tailwind|swift|flutter|json
+python3 <skill-dir>/scripts/palette_tool.py show <palette-id> \
+  --format css|css-dual|tailwind|tailwind-v3|shadcn|swift|flutter|json
 ```
 
-Apply it across the codebase by **role**, not blind hex find-and-replace:
+Apply by **semantic role**, never blind hex find-and-replace:
 
 | Role | Where it goes |
 |---|---|
-| `bg` | Page / window / canvas background |
-| `surface` | Cards, panels, modals, navbars, input backgrounds |
-| `text` | Headings, body copy, primary icons |
-| `muted` | Captions, placeholders, secondary labels, timestamps |
-| `accent` | Primary CTA buttons, active tabs, links, focus rings |
-| `accent_text` | Text and icons placed on top of `accent` |
-| `secondary` | Secondary badges, charts, tags, subtle highlights |
-| `border` | Dividers, card outlines, input borders |
+| `bg` / `surface` | Page canvas (`bg`); cards, panels, modals, navbars, inputs (`surface`) |
+| `text` / `muted` | Headings & body (`text`); captions, placeholders, timestamps (`muted`) |
+| `accent` / `accent_hover` / `accent_text` | Primary CTAs, active tabs, links, hover state, and foreground text on accent |
+| `secondary` / `border` / `focus_ring` | Badges, tags, charts (`secondary`); dividers & inputs (`border`); `:focus-visible` outlines |
+| `success` / `warning` / `error` | Semantic status banners, form validation, toast icons |
 
 Rules while editing:
-- **Centralize tokens first.** If the project uses hardcoded hexes everywhere, introduce theme variables (`:root` CSS vars, Tailwind `@theme`, Swift `AppPalette`, or Flutter `ThemeData`) and wire components to them.
-- **Keep semantic status colors readable.** Preserve green/amber/red for success, warning, and error states, harmonized to the new background so they stay clear.
-- **Update interactive states.** Hover, active, focus rings, disabled states, selection highlights, and shadows must match the new palette (no leftover blue focus rings or harsh pure-black shadows on warm cream).
-- **If the app supports both light and dark modes**, pair a matching light and dark palette from `palettes.json` rather than inverting blindly.
+- **Centralize tokens first.** Introduce theme variables (`:root`, `@theme`, shadcn vars, `AppPalette`, `ThemeData`) and wire components to them.
+- **Use paired light/dark exports** (`--format css-dual` or `--format shadcn`) when the app supports both modes — never invert hexes blindly.
+- **Clean up interactive & visual states.** Replace leftover blue focus rings, Tailwind `bg-blue-*`/`from-indigo-*` classes, and harsh `#000` drop shadows on warm light surfaces.
 
-## Step 4: Verify contrast and hunt strays
+## Step 4: Verify contrast, strays, and visual result
 
-1. Verify any custom or derived colors (hover states, badges, status text) with the contrast checker:
+1. Verify any custom/derived color pairs:
    ```bash
-   python3 scripts/palette_tool.py contrast <fg-hex> <bg-hex>
+   python3 <skill-dir>/scripts/palette_tool.py contrast <fg-hex> <bg-hex>
    ```
-   Body and muted text must reach **≥ 4.5:1**; buttons, icons, and large headings **≥ 3.0:1**.
-2. Re-run `python3 scripts/palette_tool.py scan <project-dir>` to confirm no stray default blues, unstyled grays, or old hardcoded hexes were left behind.
-3. Run the project's existing build or test command to confirm nothing broke.
+   Body/muted/status text must reach **≥ 4.5:1**; UI controls and large headings **≥ 3.0:1**.
+2. Re-run `python3 <skill-dir>/scripts/palette_tool.py scan <project-dir>` to confirm zero stray default blues or unmigrated hardcoded hexes remain.
+3. Run the project's build/test command, and if a browser or screenshot tool is available, inspect the rendered UI visually (light and dark if dual-mode) before finishing.
 
-Deliver a concise summary: palette applied, files updated, contrast status, and one quick tweak option if they want a bolder or softer feel.
+Deliver a concise summary: palette(s) applied, files updated, contrast/scan verification result, and one quick tweak option.
