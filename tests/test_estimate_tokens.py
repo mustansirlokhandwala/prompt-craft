@@ -1,6 +1,8 @@
 import contextlib
 import io
+import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -9,14 +11,28 @@ from unittest import mock
 
 SCRIPTS = os.path.join(os.path.dirname(__file__), "..", "skills", "token-budget", "scripts")
 sys.path.insert(0, SCRIPTS)
-from estimate_tokens import estimate, level, main  # noqa: E402
+from estimate_tokens import detect_mode, estimate, level, main  # noqa: E402
 
 
 class EstimateTokensTest(unittest.TestCase):
-    def test_estimate(self):
+    def test_estimate_prose(self):
         self.assertEqual(estimate(""), 0)
         self.assertEqual(estimate("a"), 1)
         self.assertEqual(estimate("x" * 400), 100)
+
+    def test_content_aware_estimation_for_code_and_cjk(self):
+        code_sample = '{"a":[1,2,3],"b":{"c":true,"d":false}};' * 10
+        self.assertEqual(detect_mode(code_sample), "code")
+        self.assertGreater(estimate(code_sample), round(len(code_sample) / 4))
+
+        cjk_sample = "日本語のテスト文字列です。" * 10
+        self.assertEqual(detect_mode(cjk_sample), "cjk")
+        # CJK uses significantly more tokens per character than English prose
+        self.assertGreater(estimate(cjk_sample), round(len(cjk_sample) / 2))
+
+    def test_explicit_mode_overrides_auto_detection(self):
+        code_sample = '{"k":"v","n":[1,2,3]}' * 10
+        self.assertEqual(estimate(code_sample, mode="prose"), round(len(code_sample) / 4))
 
     def test_level(self):
         self.assertEqual(level(100, 1000), "ok")
@@ -51,6 +67,40 @@ class EstimateTokensTest(unittest.TestCase):
         finally:
             for p in paths:
                 os.unlink(p)
+
+    def test_recursive_directory_scan_skips_ignored_and_binaries(self):
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp)
+        os.makedirs(os.path.join(tmp, "src"), exist_ok=True)
+        os.makedirs(os.path.join(tmp, "node_modules", "pkg"), exist_ok=True)
+        with open(os.path.join(tmp, "src", "big.txt"), "w", encoding="utf-8") as f:
+            f.write("a" * 1200)  # 300 tokens
+        with open(os.path.join(tmp, "src", "small.txt"), "w", encoding="utf-8") as f:
+            f.write("b" * 400)  # 100 tokens
+        with open(os.path.join(tmp, "src", "blob.bin"), "wb") as f:
+            f.write(b"\x00\x01\x02binary")
+        with open(os.path.join(tmp, "node_modules", "pkg", "dep.txt"), "w", encoding="utf-8") as f:
+            f.write("c" * 4000)
+
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = main([tmp, "--top", "1", "--json"])
+        self.assertEqual(code, 0)
+        data = json.loads(out.getvalue())
+        self.assertEqual(data["files_measured"], 2)
+        self.assertEqual(data["total"], 400)
+        self.assertEqual(len(data["files"]), 1)
+        self.assertTrue(data["files"][0]["path"].endswith("big.txt"))
+
+    def test_turns_projects_multi_step_agent_cost(self):
+        with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as f:
+            f.write("x" * 1200)  # 300 tokens
+        self.addCleanup(os.remove, f.name)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = main([f.name, "--turns", "5", "--budget", "1000"])
+        self.assertEqual(code, 1)  # 300 * 5 = 1500 > 1000
+        self.assertIn("x 5 turns = 1,500", out.getvalue())
 
     def test_skips_missing_file_but_measures_the_rest(self):
         with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as f:
