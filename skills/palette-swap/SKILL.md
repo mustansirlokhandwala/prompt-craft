@@ -1,6 +1,6 @@
 ---
 name: palette-swap
-description: UX color inspector for vibe-coded apps and websites: audits generic AI blues/grays, recommends paired WCAG-checked Japanese color-book palettes (Sanzo Wada), and swaps theme tokens across CSS, Tailwind, shadcn/ui, SwiftUI, or Flutter. Do not use to design a brand-new layout from scratch (use design-brief).
+description: "UX color inspector for vibe-coded apps and websites: audits generic AI blues/grays, recommends paired WCAG-checked Japanese color-book palettes (Sanzo Wada), and swaps theme tokens across CSS, Tailwind, shadcn/ui, SwiftUI, or Flutter. Do not use to design a brand-new layout from scratch (use design-brief)."
 license: MIT
 compatibility: "Requires Python 3 (standard library only, offline)."
 metadata:

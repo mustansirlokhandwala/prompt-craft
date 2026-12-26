@@ -35,7 +35,7 @@ flowchart LR
 
 ![palette-swap before and after](demos/assets/x-01-palette-swap.png)
 
-Open [`demos/palette-swap-showcase/index.html`](demos/palette-swap-showcase/index.html) in any browser to test all **18 paired light & dark Japanese palettes** live with real-time WCAG contrast audits and 1-click CSS / Tailwind v4 / shadcn/ui export.
+Try the **[live interactive 18-palette showcase](https://mustansirlokhandwala.github.io/prompt-craft/)** (or open [`demos/palette-swap-showcase/index.html`](demos/palette-swap-showcase/index.html) locally) to test all **18 paired light & dark Japanese palettes** with real-time WCAG contrast audits and 1-click CSS / Tailwind v4 / shadcn/ui export.
 
 ### `design-brief` — Vague prompt → 240-token editorial design brief
 
@@ -55,9 +55,8 @@ Every skill has a concrete, reproducible demo in [`demos/`](demos/):
 
 | Demo | Covers | What's inside |
 |---|---|---|
-| [`demos/x-launch-kit/thread.md`](demos/x-launch-kit/thread.md) | **All showcase cards** | Ready-to-post X single post & 4-part thread paired with the 3200×1920 Retina PNGs in `demos/assets/`. |
+| [**Live 18-Palette Showcase**](https://mustansirlokhandwala.github.io/prompt-craft/) | `palette-swap` | Interactive zero-build SaaS dashboard toggling the AI default against all 18 light/dark Sanzo Wada palettes with live contrast scores & CSS/Tailwind/shadcn copy ([source](demos/palette-swap-showcase/index.html)). |
 | [`demos/end-to-end-walkthrough.md`](demos/end-to-end-walkthrough.md) | **All 8 skills** | One product (*SplitRent*) taken from a 2-sentence ramble → validated MVP → styled UI → bug-checked tests → launch note. |
-| [`demos/palette-swap-showcase/index.html`](demos/palette-swap-showcase/index.html) | `palette-swap` | Interactive zero-build SaaS dashboard toggling the AI default against all 18 light/dark Sanzo Wada palettes with live contrast scores & CSS/Tailwind/shadcn copy. |
 | [`demos/comparisons/vanilla-vs-prompt-craft.md`](demos/comparisons/vanilla-vs-prompt-craft.md) | `clear-writer`, `prompt-improver`, `idea-shaper`, `market-fit-check` | Side-by-side vanilla agent vs. `prompt-craft` outputs with word, slop, secret-redaction, and scope deltas. |
 | [`demos/run_demos.sh`](demos/run_demos.sh) | `palette-swap`, `token-budget`, `usecase-tests`, `evals` | One-command runnable terminal demo scanning a real vibe-coded React/shadcn fixture, projecting multi-turn token cost, catching a `$100 / 3` penny-rounding bug, and validating evals. |
 

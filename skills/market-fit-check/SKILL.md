@@ -1,6 +1,6 @@
 ---
 name: market-fit-check
-description: Checks with evidence whether a product, app, feature, or component is worth building before coding: competitors, gaps, user sizing, demand, distribution, and 80% core vs 20% cut. Run ONLY when the user explicitly asks (/market-fit-check, market-fit check, or market research). Never auto-trigger; it is slow and token-heavy.
+description: "Checks with evidence whether a product, app, feature, or component is worth building before coding: competitors, gaps, user sizing, demand, distribution, and 80% core vs 20% cut. Run ONLY when the user explicitly asks (/market-fit-check, market-fit check, or market research). Never auto-trigger; it is slow and token-heavy."
 disable-model-invocation: true
 license: MIT
 metadata:

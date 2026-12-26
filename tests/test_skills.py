@@ -79,6 +79,21 @@ class SkillFormatTest(unittest.TestCase):
         for name in skill_dirs():
             with self.subTest(skill=name):
                 path = os.path.join(SKILLS, name, "SKILL.md")
+                with open(path, encoding="utf-8") as f:
+                    raw = f.read()
+                m = re.match(r"---\n(.*?)\n---\n", raw, re.S)
+                self.assertIsNotNone(m, "SKILL.md must start with --- frontmatter ---")
+                # Strict YAML 1.2: unquoted scalar values must not contain ': ' (causes npx skills parse errors)
+                for line in m.group(1).splitlines():
+                    if ":" in line and not line.startswith((" ", "\t", "#")):
+                        _, raw_val = line.split(":", 1)
+                        v = raw_val.strip()
+                        if v and not v.startswith(('"', "'", ">", "|")):
+                            self.assertNotIn(
+                                ": ",
+                                v,
+                                f"{name}: quote YAML value containing ': ' for strict parsers (npx skills): {line}",
+                            )
                 fm = parse_frontmatter(path)
                 self.assertIsNotNone(fm, "SKILL.md must start with --- frontmatter ---")
                 self.assertEqual(fm.get("name", ""), name, "name must match the folder")
