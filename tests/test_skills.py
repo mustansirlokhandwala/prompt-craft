@@ -44,6 +44,20 @@ def parse_frontmatter(path):
             sep = " " if val.startswith(">") else "\n"
             data[key] = sep.join(b for b in block if b)
             continue
+        if not val:
+            nested = {}
+            i += 1
+            while i < len(lines) and (lines[i].startswith("  ") or lines[i].startswith("\t")):
+                sub = lines[i].strip()
+                if ":" in sub:
+                    sk, sv = sub.split(":", 1)
+                    sv = sv.strip()
+                    if len(sv) >= 2 and sv[0] == sv[-1] and sv[0] in ("'", '"'):
+                        sv = sv[1:-1]
+                    nested[sk.strip()] = sv
+                i += 1
+            data[key] = nested
+            continue
         if len(val) >= 2 and val[0] == val[-1] and val[0] in ("'", '"'):
             val = val[1:-1]
         data[key] = val
@@ -72,6 +86,11 @@ class SkillFormatTest(unittest.TestCase):
                 desc = fm.get("description", "")
                 self.assertTrue(desc, "description is required")
                 self.assertLessEqual(len(desc), 1024)
+                self.assertEqual(fm.get("license"), "MIT", f"{name}: license: MIT required for agentskills.io spec")
+                meta = fm.get("metadata")
+                self.assertIsInstance(meta, dict, f"{name}: metadata block required")
+                self.assertTrue(meta.get("author"), f"{name}: metadata.author required")
+                self.assertTrue(meta.get("version"), f"{name}: metadata.version required")
                 # Negative trigger prevents cross-skill misfiring and wasted context tokens
                 self.assertRegex(
                     desc,
@@ -131,6 +150,13 @@ class SkillFormatTest(unittest.TestCase):
                 r"python3\s+scripts/",
                 f"{name}: invoke scripts via <skill-dir>/scripts/... rather than bare scripts/...",
             )
+            # Ensure Tier-3 references/ files exist and stay 1 level deep
+            for match in re.finditer(r"references/([a-zA-Z0-9_./-]+\.md)", body):
+                rel = match.group(1)
+                self.assertNotIn("/", rel, f"{name}: references/{rel} must stay 1 level deep")
+                ref_file = os.path.join(SKILLS, name, "references", rel)
+                with self.subTest(skill=name, ref=rel):
+                    self.assertTrue(os.path.isfile(ref_file), f"missing referenced file: {ref_file}")
 
     def test_manifests_hooks_rules_and_readme_are_in_sync(self):
         names = skill_dirs()

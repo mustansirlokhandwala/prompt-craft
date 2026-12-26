@@ -1,6 +1,10 @@
 ---
 name: usecase-tests
 description: Writes and verifies tests from the use case (not implementation details), proves tests catch bugs via safe mutation checks, and reports branch coverage. Use before committing or opening a PR, when writing/fixing/reviewing tests, or when asked for coverage. Do not use for non-code prompts or UI styling checks.
+license: MIT
+metadata:
+  author: mustansirlokhandwala
+  version: "0.6.0"
 ---
 
 # Use-Case Tests

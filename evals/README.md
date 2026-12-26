@@ -4,11 +4,11 @@ Lightweight, zero-dependency datasets for verifying **skill routing accuracy** a
 
 ## Files
 
-- [`triggers.jsonl`](triggers.jsonl) — 34 prompts covering all 8 skills:
+- [`triggers.jsonl`](triggers.jsonl) — 35 prompts covering all 8 skills:
   - `positive`: prompts that should invoke a specific skill
   - `boundary`: tricky overlap cases (`palette-swap` vs `design-brief`, `prompt-improver` vs `clear-writer` vs `idea-shaper`)
   - `negative`: prompts that must **not** auto-trigger heavy skills (especially `market-fit-check`)
-- [`rubrics.jsonl`](rubrics.jsonl) — 16 golden output-contract cases (2 per skill) checking required sections, `[ASSUMED]` / `{{REDACTED}}` markers, word caps, and banned AI-slop phrases.
+- [`rubrics.jsonl`](rubrics.jsonl) — 17 golden output-contract cases (including voice-ramble Echo Audit, secret redaction, and slop checks).
 - [`check_response.py`](check_response.py) — validates the eval datasets in CI and grades any saved model response deterministically.
 
 ## Usage

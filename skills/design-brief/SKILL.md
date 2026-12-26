@@ -1,6 +1,10 @@
 ---
 name: design-brief
 description: Turns vague visual requests into a concrete design brief (direction, colors, fonts, layout, states, imagery) and verifies the result. Use when creating a new website, landing page, app screen, slide deck, poster, or layout from scratch. Do not use to re-theme an existing app's colors only (use palette-swap).
+license: MIT
+metadata:
+  author: mustansirlokhandwala
+  version: "0.6.0"
 ---
 
 # Design Brief
@@ -31,7 +35,7 @@ The user picks a letter, mixes them ("A with C's colors"), or says "you choose".
 
 | Element | Spec rule |
 |---|---|
-| Palette | Background, surface, text, muted, 1 accent (+ accent text), border. Give exact hex values and roles. Verify ≥ 4.5:1 text contrast (if `palette-swap` is installed, verify with `palette_tool.py contrast <fg> <bg>` instead of estimating in your head). |
+| Palette | Background, surface, text, muted, 1 accent (+ accent text), border. Give exact hex values and roles. If `palette-swap` is installed, pull a WCAG-verified Japanese palette directly with `palette_tool.py list --for <domain>` or verify custom hexes via `palette_tool.py contrast <fg> <bg>` — never estimate contrast math in your head. |
 | Typography | At most 2 font families (Google Fonts or system fonts). Type scale (e.g., 14 / 16 / 20 / 28 / 40 / 56). Body ≥ 16px on screen. |
 | Layout & geometry | One grid (12-column web, 3×3 poster), one spacing unit (8px multiples), consistent border radius and elevation. |
 | Hierarchy | One focal point per screen or slide. Obvious reading order: heading → key message → action. |

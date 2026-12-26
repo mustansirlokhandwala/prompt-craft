@@ -1,6 +1,11 @@
 ---
 name: token-budget
 description: Estimates input, output, reasoning, and multi-turn tokens for a prompt, files, or agentic loop; warns before exceeding budget; and suggests concrete cuts. Use when asked about tokens, cost, or context size, or before heavy files/multi-step tasks. Do not use to rewrite prompt wording (use prompt-improver).
+license: MIT
+compatibility: "Requires Python 3 (standard library only, offline)."
+metadata:
+  author: mustansirlokhandwala
+  version: "0.6.0"
 ---
 
 # Token Budget

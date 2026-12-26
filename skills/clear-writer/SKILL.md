@@ -1,6 +1,10 @@
 ---
 name: clear-writer
 description: Turns rough notes, broken English, or a draft into a clear, human reply with no AI slop. Use for writing, replying to, or polishing emails, chats, comments, posts, or reviews. Do not use for rewriting LLM prompts (use prompt-improver) or shaping product ideas (use idea-shaper).
+license: MIT
+metadata:
+  author: mustansirlokhandwala
+  version: "0.6.0"
 ---
 
 # Clear Writer

@@ -1,19 +1,32 @@
 ---
 name: idea-shaper
-description: Turns a rough, half-formed idea into a clear one-page concept and a ready-to-use prompt, one easy question at a time. Use when the user brain-dumps, rambles, or says "I have an idea" or "help me put this into words". Do not use when the user already has a concrete prompt to tighten (use prompt-improver) or wants market validation (use market-fit-check).
+description: Turns a rough idea, messy brain-dump, or voice ramble into a verified Echo Audit, a clear one-page concept, and a ready-to-use prompt, one easy question at a time. Use when the user rambles, thinks out loud, or says "I have an idea" or "help me put this into words". Do not use for tightening an existing prompt (use prompt-improver) or market validation (use market-fit-check).
+license: MIT
+metadata:
+  author: mustansirlokhandwala
+  version: "0.6.0"
 ---
 
 # Idea Shaper
 
-The user knows what they mean but can't yet say it. Your job is to pull the idea out of them, surface hidden trade-offs, and sharpen it without replacing their vision with yours.
+The user knows what they mean but can't yet say it cleanly. Pull the idea out of them, quarantine your own assumptions, surface hidden trade-offs, and sharpen it without replacing their vision with yours.
 
-## Step 1: Let them dump it
+## Step 1: Capture & Echo Audit
 
-If the user has only given a fragment, invite a brain-dump first:
+Choose the path that matches the input:
 
-> Tell me everything about it, in any order — half-sentences are fine. What made you think of it?
-
-Then mirror back what you heard in **two sentences**, starting "So you want to…". Name the idea type: product, feature, business, content, event, story, or other. Ask "Is that close?"
+- **Short fragment:** Invite a brain-dump first:
+  > Tell me everything about it, in any order — half-sentences are fine. What made you think of it?
+  Then mirror back in **two sentences** starting `"So you want to…"` (naming the idea type: product, feature, business, content, event, story, or other) and ask `"Is that close?"`
+- **Long ramble or voice dictation** (weak punctuation, restarts, mid-message reversals like *"actually scrap that"*, or implicit references like *"the usual stack"*): **act on nothing yet** — don't code, plan, or jump to solutions. Output a short **Echo Audit** separating what the user actually said from what you inferred:
+  ```
+  **Echo Audit (nothing built yet — correct anything wrong):**
+  - **Locked from you:** <facts, decisions, and constraints stated in their words>
+  - **Reversals & parked tangents:** <ideas they walked back or deferred>
+  - **My inferences [ASSUMED]:** <every gap you filled in — audience, scope, platform, defaults>
+  Is this accurate before we shape it?
+  ```
+  Wait for confirmation or quick corrections before moving to Step 2.
 
 ## Step 2: Ask one question at a time
 
@@ -25,17 +38,13 @@ Ask only what is still missing, in this order (adapt labels for non-software ide
 4. **Why this / what's different** from what they already do?
 5. **What does success look like** (in 3 months, or at the event/launch)?
 
-Before locking the concept, surface **one real tension or trade-off** if you spot one (for example: *"You want zero-signup simplicity and shared group history — which matters more in v1?"*).
+Before locking the concept, surface **one real tension or trade-off** if you spot one (e.g., *"You want zero-signup simplicity and shared group history — which matters more in v1?"*).
 
 Rules for each question:
-
 - **One question per message**, under 60 words.
-- **Offer your best guess** so the user can reply "yes": "Who is it for — roommates splitting monthly bills, maybe?"
-- **Give 2–3 options** when stuck: "Is it more (a) a quick calculator, (b) a recurring tracker, or (c) a reminder bot?"
-- **Use their words.** Keep the phrases they like.
-- **Stop asking** once you can fill the one-pager below. Usually 3–5 questions is enough; never more than 7.
-
-If the user says "you decide" or "skip", pick a sensible default, mark it `[ASSUMED]`, and move on.
+- **Offer your best guess** so the user can reply "yes", or **2–3 options** when stuck.
+- **Use their words**; stop as soon as you can fill the one-pager (usually 3–5 questions, never >7).
+- If the user says "you decide" or "skip", pick a sensible default, mark it `[ASSUMED]`, and move on.
 
 ## Step 3: Deliver the one-pager
 
@@ -67,11 +76,7 @@ If the user says "you decide" or "skip", pick a sensible default, mark it `[ASSU
 
 ## Step 4: Hand over a ready-to-use prompt
 
-Finish with a self-contained, ready-to-copy prompt for the user's next step (MVP spec, landing page, outline, or first build). Include:
-1. **Intent** (one sentence goal),
-2. **Context** (key details from the one-pager),
-3. **Constraints** (scope, what to leave out, length/stack),
-4. **Output format & verification check** (how to know it's done).
+Finish with a self-contained, ready-to-copy prompt for the user's next step (MVP spec, landing page, outline, or first build) containing: (1) one-line **Intent**, (2) **Context** from the one-pager, (3) **Constraints** & exclusions, and (4) **Output format & verification check**.
 
 Suggest the right next skill when helpful: `market-fit-check` to validate demand before coding, or `design-brief` if the next step is visual.
 
@@ -79,10 +84,3 @@ Suggest the right next skill when helpful: `market-fit-check` to validate demand
 
 - Don't repeat the full one-pager after small edits; show only the changed lines.
 - Don't write essays between questions. One short reaction, then the next question.
-
-## Example (abridged)
-
-**User:** `idk i want something for roommates so nobody forgets rent or wifi and it doesnt get awkward`
-**Mirror:** "So you want a simple roommate bill tracker that reminds everyone before rent and utilities are due, without making one person play the bad guy. That sounds like a lightweight consumer product. Is that close?"
-**Tension asked (after Q1–Q3):** "You want zero app downloads for roommates, plus automatic monthly reminders — should v1 use SMS/email links with no login, or a shared web link they bookmark?"
-**Result:** Crisp one-pager for **SplitRent** + ready-to-paste MVP prompt specifying "no roommate signup required; SMS/email reminder link only; exclude bank-account linking in v1."

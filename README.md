@@ -20,7 +20,7 @@ flowchart LR
 
 | Skill | Stage | What it does |
 |---|---|---|
-| [`idea-shaper`](skills/idea-shaper/SKILL.md) | Think | Turns a rough idea you can't quite explain into a one-page concept (surfacing v1 trade-offs) and a ready-to-use prompt, one easy question at a time. |
+| [`idea-shaper`](skills/idea-shaper/SKILL.md) | Think | Turns a rough idea, brain-dump, or voice ramble into a verified Echo Audit (quarantining model assumptions), a one-page concept, and a ready-to-use prompt. |
 | [`market-fit-check`](skills/market-fit-check/SKILL.md) | Validate | Before you build: audits competitors, distribution, retention, and 80% core vs. 20% deferrals across Product or Feature/OSS tracks. **Runs only when you ask for it.** |
 | [`prompt-improver`](skills/prompt-improver/SKILL.md) | Direct | Rewrites one-shot, agentic, system, or API prompts for accuracy, safety (secret redaction + data separation), and token efficiency with a 5-point checklist. |
 | [`token-budget`](skills/token-budget/SKILL.md) | Budget | Estimates input (prose/code/CJK), output, reasoning, and multi-turn loop tokens; flags context-window bloat; and suggests concrete cuts. |
@@ -69,7 +69,13 @@ bash demos/run_demos.sh
 
 ## Install
 
-**One command for Claude Code, Antigravity, and `~/.agents/skills`** (macOS and Linux):
+**Universal Agent Skills CLI** (works across Claude Code, Cursor, Codex, Gemini CLI, and other `agentskills.io` tools):
+
+```bash
+npx skills add mustansirlokhandwala/prompt-craft
+```
+
+**One-command installer for Claude Code, Antigravity, and `~/.agents/skills`** (also installs the always-on rules; macOS and Linux):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/mustansirlokhandwala/prompt-craft/main/install.sh | bash
@@ -148,14 +154,14 @@ Walks directories recursively (skipping `.git`, `node_modules`, and binaries), a
 
 ## Token footprint
 
-Installed skills aren't free: the agent keeps each skill's name and description in context in every session, and loads the full skill only when a request matches it. Every PR is gated by CI to keep standing descriptions under 1,000 tokens:
+Installed skills aren't free: the agent keeps each skill's name and description in context in every session, loads `SKILL.md` only when a request matches, and pulls deep templates from `references/` only when needed (3-tier `agentskills.io` progressive disclosure). Every PR is gated by CI to keep standing descriptions under 1,000 tokens:
 
 | What | When it loads | Tokens |
 |---|---|---|
 | Always-on rules | Every session (if you use them) | ~326 |
-| 8 skill names and descriptions | Every session | ~664 |
-| **Standing cost** | **Every session** | **~990** |
-| One full skill | Only when a request matches it | ~1,006–1,612 |
+| 8 skill names and descriptions | Every session | ~670 |
+| **Standing cost** | **Every session** | **~996** |
+| One full `SKILL.md` | Only when a request matches it | ~893–1,329 |
 
 Check it yourself:
 
@@ -184,7 +190,7 @@ python3 -m unittest discover tests -v
 python3 evals/check_response.py --validate
 ```
 
-See [`evals/README.md`](evals/README.md) for the 34 trigger-routing cases (positive, boundary, negative) and 16 output-contract rubrics.
+See [`evals/README.md`](evals/README.md) for the 35 trigger-routing cases (positive, boundary, negative) and 17 output-contract rubrics.
 
 With coverage (needs `pip install coverage`):
 

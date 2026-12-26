@@ -12,6 +12,7 @@
 {"id":"is-01","prompt":"I have a rough idea for something like a shared fridge tracker for roommates but I can't put it into words","expected_skill":"idea-shaper","category":"positive"}
 {"id":"is-02","prompt":"Let me brain-dump an idea I had in the shower for a developer podcast","expected_skill":"idea-shaper","category":"positive"}
 {"id":"is-03","prompt":"Help me figure out what I'm actually trying to build before I write a spec","expected_skill":"idea-shaper","category":"positive"}
+{"id":"is-04","prompt":"Let me think out loud via voice dictation, sorry for typos — I want a podcast clip tool, wait actually no, more like a newsletter digest for founders","expected_skill":"idea-shaper","category":"positive"}
 {"id":"pi-01","prompt":"Improve this prompt: write me a blog post about AI","expected_skill":"prompt-improver","category":"positive"}
 {"id":"pi-02","prompt":"/prompt-improver can u fix my code its broken","expected_skill":"prompt-improver","category":"positive"}
 {"id":"pi-03","prompt":"Review my system prompt for a customer support bot and tighten it","expected_skill":"prompt-improver","category":"positive"}
