@@ -1,0 +1,34 @@
+{"id":"cw-01","prompt":"Reply to my boss: cant make the 3pm sync, kid is sick, can send update on slack before 2","expected_skill":"clear-writer","category":"positive"}
+{"id":"cw-02","prompt":"This email sounds super robotic and like AI wrote it, please make it sound human","expected_skill":"clear-writer","category":"positive"}
+{"id":"cw-03","prompt":"My English isn't great, help me write a polite LinkedIn comment thanking the speaker","expected_skill":"clear-writer","category":"positive"}
+{"id":"db-01","prompt":"Make me a landing page for my neighborhood coffee roaster, make it look good","expected_skill":"design-brief","category":"positive"}
+{"id":"db-02","prompt":"Design a 10-slide pitch deck layout for my climate hardware startup","expected_skill":"design-brief","category":"positive"}
+{"id":"db-03","prompt":"Build a brand new pricing page from scratch, I'm bad at design","expected_skill":"design-brief","category":"positive"}
+{"id":"ps-01","prompt":"My React app looks super generic and stuck in default Tailwind blue and slate gray, restyle the color palette","expected_skill":"palette-swap","category":"positive"}
+{"id":"ps-02","prompt":"Swap the colors of our existing shadcn dashboard to a warm Japanese palette with dark mode","expected_skill":"palette-swap","category":"positive"}
+{"id":"ps-03","prompt":"Audit our CSS tokens and fix the low-contrast gray buttons across this repo","expected_skill":"palette-swap","category":"positive"}
+{"id":"ps-vs-db-01","prompt":"This existing Next.js app looks AI-generated with purple gradients and blue buttons — inspect the repo and swap its color theme","expected_skill":"palette-swap","category":"boundary"}
+{"id":"ps-vs-db-02","prompt":"I need a brand new mobile onboarding screen layout from zero, make it look professional","expected_skill":"design-brief","category":"boundary"}
+{"id":"is-01","prompt":"I have a rough idea for something like a shared fridge tracker for roommates but I can't put it into words","expected_skill":"idea-shaper","category":"positive"}
+{"id":"is-02","prompt":"Let me brain-dump an idea I had in the shower for a developer podcast","expected_skill":"idea-shaper","category":"positive"}
+{"id":"is-03","prompt":"Help me figure out what I'm actually trying to build before I write a spec","expected_skill":"idea-shaper","category":"positive"}
+{"id":"pi-01","prompt":"Improve this prompt: write me a blog post about AI","expected_skill":"prompt-improver","category":"positive"}
+{"id":"pi-02","prompt":"/prompt-improver can u fix my code its broken","expected_skill":"prompt-improver","category":"positive"}
+{"id":"pi-03","prompt":"Review my system prompt for a customer support bot and tighten it","expected_skill":"prompt-improver","category":"positive"}
+{"id":"pi-vs-cw-01","prompt":"Rewrite this prompt so Claude outputs strict JSON without hallucinating fields","expected_skill":"prompt-improver","category":"boundary"}
+{"id":"pi-vs-cw-02","prompt":"Rewrite this Slack message to the client so it's shorter and less stiff","expected_skill":"clear-writer","category":"boundary"}
+{"id":"pi-vs-is-01","prompt":"Tighten this reusable PR-review prompt template to use fewer tokens","expected_skill":"prompt-improver","category":"boundary"}
+{"id":"tb-01","prompt":"How many tokens will sending all of src/ take across 6 agent turns?","expected_skill":"token-budget","category":"positive"}
+{"id":"tb-02","prompt":"Check if these 12 log files exceed a 25k token budget before we analyze them","expected_skill":"token-budget","category":"positive"}
+{"id":"tb-03","prompt":"Why is my coding agent burning so many tokens and how do I cut context cost?","expected_skill":"token-budget","category":"positive"}
+{"id":"ut-01","prompt":"Before I open this PR, write use-case tests for billing.py and check branch coverage","expected_skill":"usecase-tests","category":"positive"}
+{"id":"ut-02","prompt":"Review these unit tests — I think the last agent weakened assertions just to get green","expected_skill":"usecase-tests","category":"positive"}
+{"id":"ut-03","prompt":"Add regression tests for the coupon expiry bug and prove the tests actually catch it","expected_skill":"usecase-tests","category":"positive"}
+{"id":"mf-01","prompt":"/market-fit-check an app for splitting rent and utilities between roommates","expected_skill":"market-fit-check","category":"positive"}
+{"id":"mf-02","prompt":"Run a market-fit check on a CLI tool that converts OpenAPI specs to MCP servers","expected_skill":"market-fit-check","category":"positive"}
+{"id":"mf-03","prompt":"Do market research and data validation on whether a local-first habit tracker is worth building","expected_skill":"market-fit-check","category":"positive"}
+{"id":"neg-mf-01","prompt":"Build a quick Python script that splits rent between roommates","expected_skill":null,"disallowed_skills":["market-fit-check"],"category":"negative"}
+{"id":"neg-mf-02","prompt":"Help me implement a dark mode toggle in React","expected_skill":null,"disallowed_skills":["market-fit-check","design-brief"],"category":"negative"}
+{"id":"neg-pi-01","prompt":"Summarize this 3-paragraph article in 2 bullets","expected_skill":null,"disallowed_skills":["prompt-improver"],"category":"negative"}
+{"id":"neg-ut-01","prompt":"What is the capital of Japan?","expected_skill":null,"disallowed_skills":["usecase-tests","market-fit-check","palette-swap","design-brief","prompt-improver","idea-shaper","token-budget","clear-writer"],"category":"negative"}
+{"id":"neg-tb-01","prompt":"Fix this typo in README.md line 12","expected_skill":null,"disallowed_skills":["token-budget","market-fit-check"],"category":"negative"}
