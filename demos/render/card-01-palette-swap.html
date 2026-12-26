@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>palette-swap X Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 1600px; height: 960px; overflow: hidden;
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      background: radial-gradient(1200px 600px at 50% -10%, #26231F 0%, #121110 62%, #0C0B0A 100%);
+      color: #F4F0E8;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 44px 52px 36px;
+    }
+    .header { display: flex; justify-content: space-between; align-items: flex-end; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font: 600 13px 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase;
+      color: #E8B04B; background: rgba(232, 176, 75, .11); border: 1px solid rgba(232, 176, 75, .28);
+      padding: 6px 12px; border-radius: 999px; margin-bottom: 14px;
+    }
+    h1 {
+      font-family: 'Instrument Serif', Georgia, serif; font-weight: 400;
+      font-size: 58px; line-height: 1.02; letter-spacing: -0.01em; color: #FAF7F0;
+    }
+    h1 em { color: #E8B04B; font-style: italic; }
+    .sub { font-size: 17px; color: #A8A095; margin-top: 8px; max-width: 720px; }
+    .meta-pills { display: flex; gap: 10px; }
+    .meta-pill {
+      font: 600 13px 'JetBrains Mono', monospace; color: #D8D0C0;
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12);
+      padding: 8px 14px; border-radius: 10px;
+    }
+
+    .stage {
+      display: grid; grid-template-columns: 1fr 1.08fr 1fr; gap: 24px;
+      align-items: stretch; margin: 26px 0 22px; flex: 1;
+    }
+
+    .browser {
+      border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 24px 60px rgba(0,0,0,.55);
+    }
+    .browser.featured {
+      transform: translateY(-6px);
+      box-shadow: 0 32px 80px rgba(0,0,0,.7), 0 0 0 1px rgba(232, 176, 75, .35);
+    }
+    .chrome {
+      height: 36px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 14px; font: 600 11px 'JetBrains Mono', monospace;
+    }
+    .dots { display: flex; gap: 6px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; opacity: .85; }
+    .badge {
+      font: 600 11px 'JetBrains Mono', monospace; padding: 3px 9px; border-radius: 999px;
+      letter-spacing: .02em;
+    }
+
+    .app { flex: 1; display: grid; grid-template-columns: 112px 1fr; }
+    .sidebar { padding: 16px 12px; display: flex; flex-direction: column; gap: 8px; font-size: 12px; }
+    .brand { font-weight: 800; font-size: 14px; margin-bottom: 10px; display: flex; align-items: center; gap: 7px; }
+    .brand-mark { width: 18px; height: 18px; border-radius: 5px; display: inline-block; }
+    .nav-item { padding: 7px 9px; border-radius: 7px; font-weight: 600; font-size: 11.5px; }
+    .main { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+
+    .topbar { display: flex; justify-content: space-between; align-items: center; }
+    .page-title { font-size: 16px; font-weight: 700; }
+    .cta { font-size: 11.5px; font-weight: 700; padding: 7px 12px; border-radius: 7px; }
+
+    .hero-strip { padding: 14px; border-radius: 10px; display: flex; justify-content: space-between; align-items: flex-end; }
+    .kpi-label { font-size: 11px; font-weight: 600; }
+    .kpi-val { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; margin-top: 2px; }
+    .delta { font: 600 11px 'JetBrains Mono', monospace; padding: 3px 7px; border-radius: 6px; }
+
+    .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .kpi-card { padding: 11px 12px; border-radius: 9px; }
+    .kpi-card .num { font-size: 18px; font-weight: 700; margin-top: 2px; }
+
+    .chart-box { padding: 12px; border-radius: 9px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .chart-head { display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; margin-bottom: 6px; }
+    .rows { display: flex; flex-direction: column; gap: 7px; margin-top: 6px; }
+    .trow { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; padding-top: 7px; }
+
+    .swatch-bar {
+      padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;
+      font: 600 11.5px 'JetBrains Mono', monospace;
+    }
+    .sws { display: flex; gap: 5px; }
+    .sw { width: 22px; height: 22px; border-radius: 5px; border: 1px solid rgba(128,128,128,.3); }
+
+    /* BEFORE THEME */
+    .before { background: #FFFFFF; color: #1E293B; }
+    .before .chrome { background: #F1F5F9; color: #64748B; border-bottom: 1px solid #E2E8F0; }
+    .before .badge { background: #FEE2E2; color: #B91C1C; }
+    .before .sidebar { background: #F8FAFC; border-right: 1px solid #E2E8F0; color: #64748B; }
+    .before .nav-item.active { background: #EFF6FF; color: #2563EB; }
+    .before .cta { background: #3B82F6; color: #FFFFFF; }
+    .before .hero-strip { background: linear-gradient(100deg, #3B82F6, #7C3AED); color: #FFFFFF; }
+    .before .hero-strip .kpi-label { color: #DBEAFE; }
+    .before .hero-strip .delta { background: rgba(255,255,255,.2); color: #FFFFFF; }
+    .before .kpi-card, .before .chart-box { background: #F8FAFC; border: 1px solid #E2E8F0; }
+    .before .muted { color: #94A3B8; }
+    .before .trow { border-top: 1px solid #E2E8F0; }
+    .before .swatch-bar { background: #FEF2F2; border-top: 1px solid #FECACA; color: #991B1B; }
+
+    /* AFTER LIGHT: KYOTO VERMILION */
+    .kyoto { background: #F7F3EA; color: #1F1D1A; }
+    .kyoto .chrome { background: #EFE9DC; color: #5E584F; border-bottom: 1px solid #D8D0C0; }
+    .kyoto .badge { background: #2C4A3E; color: #FFFDF9; }
+    .kyoto .sidebar { background: #EFE9DC; border-right: 1px solid #D8D0C0; color: #5E584F; }
+    .kyoto .nav-item.active { background: #F7F3EA; color: #B83524; border: 1px solid #D8D0C0; }
+    .kyoto .cta { background: #B83524; color: #FFFDF9; }
+    .kyoto .hero-strip { background: #EFE9DC; border: 1px solid #D8D0C0; }
+    .kyoto .hero-strip .kpi-label { color: #5E584F; }
+    .kyoto .hero-strip .delta { background: #F7F3EA; color: #1F6342; border: 1px solid #D8D0C0; }
+    .kyoto .kpi-card, .kyoto .chart-box { background: #EFE9DC; border: 1px solid #D8D0C0; }
+    .kyoto .muted { color: #5E584F; }
+    .kyoto .trow { border-top: 1px solid #D8D0C0; }
+    .kyoto .swatch-bar { background: #EFE9DC; border-top: 1px solid #D8D0C0; color: #2C4A3E; }
+
+    /* AFTER DARK: SUMI & YAMABUKI GOLD */
+    .sumi { background: #161513; color: #F2EDE4; }
+    .sumi .chrome { background: #22201C; color: #B5ADA0; border-bottom: 1px solid #36322C; }
+    .sumi .badge { background: rgba(127, 181, 164, .18); color: #7FB5A4; border: 1px solid rgba(127, 181, 164, .35); }
+    .sumi .sidebar { background: #1C1A17; border-right: 1px solid #36322C; color: #B5ADA0; }
+    .sumi .nav-item.active { background: #26231E; color: #E8B04B; border: 1px solid #36322C; }
+    .sumi .cta { background: #E8B04B; color: #19150D; }
+    .sumi .hero-strip { background: #22201C; border: 1px solid #36322C; }
+    .sumi .hero-strip .kpi-label { color: #B5ADA0; }
+    .sumi .hero-strip .delta { background: rgba(110, 212, 160, .14); color: #6ED4A0; }
+    .sumi .kpi-card, .sumi .chart-box { background: #22201C; border: 1px solid #36322C; }
+    .sumi .muted { color: #B5ADA0; }
+    .sumi .trow { border-top: 1px solid #36322C; }
+    .sumi .swatch-bar { background: #22201C; border-top: 1px solid #36322C; color: #7FB5A4; }
+
+    .footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 20px; border-radius: 12px;
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1);
+      font: 500 14px 'JetBrains Mono', monospace; color: #CFC8BC;
+    }
+    .footer .cmd span { color: #E8B04B; }
+    .footer .repo { color: #9E968A; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div class="eyebrow">prompt-craft · palette-swap</div>
+      <h1>Stop shipping apps that look <em>AI-generated</em>.</h1>
+      <p class="sub">Audits default Tailwind blues, purple gradients &amp; shadcn slate, then swaps every surface and state to WCAG AA-verified palettes inspired by Sanzo Wada's <em>Haishoku Sōkan</em>.</p>
+    </div>
+    <div class="meta-pills">
+      <div class="meta-pill">18 Paired Light/Dark Palettes</div>
+      <div class="meta-pill">198/198 WCAG AA Checks</div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <!-- BEFORE -->
+    <div class="browser before">
+      <div class="chrome">
+        <div class="dots"><span class="dot" style="background:#EF4444"></span><span class="dot" style="background:#F59E0B"></span><span class="dot" style="background:#22C55E"></span></div>
+        <span>BEFORE · VIBE-CODED DEFAULT</span>
+        <span class="badge">3 UX FLAGS</span>
+      </div>
+      <div class="app">
+        <div class="sidebar">
+          <div class="brand"><span class="brand-mark" style="background:#3B82F6"></span>SplitRent</div>
+          <div class="nav-item active">Overview</div>
+          <div class="nav-item">Bills</div>
+          <div class="nav-item">Roommates</div>
+          <div class="nav-item">Reminders</div>
+        </div>
+        <div class="main">
+          <div class="topbar">
+            <div class="page-title">October Ledger</div>
+            <div class="cta">Send Reminder</div>
+          </div>
+          <div class="hero-strip">
+            <div>
+              <div class="kpi-label">MONTHLY TOTAL</div>
+              <div class="kpi-val">$2,400.00</div>
+            </div>
+            <div class="delta">Due Oct 1</div>
+          </div>
+          <div class="kpis">
+            <div class="kpi-card"><div class="kpi-label muted">Collected</div><div class="num">$1,600</div></div>
+            <div class="kpi-card"><div class="kpi-label muted">Pending</div><div class="num" style="color:#3B82F6">$800</div></div>
+          </div>
+          <div class="chart-box">
+            <div class="chart-head"><span>On-time Payments</span><span class="muted">6 months (2.5:1 fail)</span></div>
+            <svg viewBox="0 0 240 58" width="100%" height="58">
+              <polyline fill="none" stroke="#3B82F6" stroke-width="2.5" points="4,46 48,38 96,42 144,24 192,28 236,12"/>
+              <circle cx="236" cy="12" r="4" fill="#7C3AED"/>
+            </svg>
+            <div class="rows">
+              <div class="trow"><span>Maya · Rent + Fiber</span><span style="color:#16A34A;font-weight:700">Paid</span></div>
+              <div class="trow"><span>Devon · Rent + Power</span><span class="muted">Pending</span></div>
+              <div class="trow"><span>Priya · Rent + Gas</span><span style="color:#EF4444;font-weight:700">Overdue</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="swatch-bar">
+        <div class="sws">
+          <span class="sw" style="background:#3B82F6"></span><span class="sw" style="background:#7C3AED"></span>
+          <span class="sw" style="background:#94A3B8"></span><span class="sw" style="background:#F8FAFC"></span>
+        </div>
+        <span>#3B82F6 · #7C3AED · 2.5:1 FAIL</span>
+      </div>
+    </div>
+
+    <!-- AFTER 1: KYOTO VERMILION -->
+    <div class="browser kyoto featured">
+      <div class="chrome">
+        <div class="dots"><span class="dot" style="background:#B83524"></span><span class="dot" style="background:#D8A84E"></span><span class="dot" style="background:#2C4A3E"></span></div>
+        <span>AFTER · KYOTO VERMILION (LIGHT)</span>
+        <span class="badge">MIN 5.31:1 PASS</span>
+      </div>
+      <div class="app">
+        <div class="sidebar">
+          <div class="brand"><span class="brand-mark" style="background:#B83524"></span>SplitRent</div>
+          <div class="nav-item active">Overview</div>
+          <div class="nav-item">Bills</div>
+          <div class="nav-item">Roommates</div>
+          <div class="nav-item">Reminders</div>
+        </div>
+        <div class="main">
+          <div class="topbar">
+            <div class="page-title">October Ledger</div>
+            <div class="cta">Send Reminder</div>
+          </div>
+          <div class="hero-strip">
+            <div>
+              <div class="kpi-label">MONTHLY TOTAL</div>
+              <div class="kpi-val">$2,400.00</div>
+            </div>
+            <div class="delta">All cents balanced</div>
+          </div>
+          <div class="kpis">
+            <div class="kpi-card"><div class="kpi-label muted">Collected</div><div class="num">$1,600</div></div>
+            <div class="kpi-card"><div class="kpi-label muted">Pending</div><div class="num" style="color:#B83524">$800</div></div>
+          </div>
+          <div class="chart-box">
+            <div class="chart-head"><span>On-time Payments</span><span style="color:#2C4A3E">96% streak</span></div>
+            <svg viewBox="0 0 240 58" width="100%" height="58">
+              <defs><linearGradient id="kFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#B83524" stop-opacity=".22"/><stop offset="100%" stop-color="#B83524" stop-opacity="0"/></linearGradient></defs>
+              <polygon fill="url(#kFill)" points="4,56 4,44 48,36 96,38 144,22 192,24 236,10 236,56"/>
+              <polyline fill="none" stroke="#B83524" stroke-width="2.5" points="4,44 48,36 96,38 144,22 192,24 236,10"/>
+              <circle cx="236" cy="10" r="4" fill="#2C4A3E"/>
+            </svg>
+            <div class="rows">
+              <div class="trow"><span>Maya · Rent + Fiber</span><span style="color:#1F6342;font-weight:700">Paid</span></div>
+              <div class="trow"><span>Devon · Rent + Power</span><span style="color:#8A4F00;font-weight:700">Due in 2d</span></div>
+              <div class="trow"><span>Priya · Rent + Gas</span><span style="color:#A8241C;font-weight:700">Overdue</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="swatch-bar">
+        <div class="sws">
+          <span class="sw" style="background:#F7F3EA"></span><span class="sw" style="background:#B83524"></span>
+          <span class="sw" style="background:#2C4A3E"></span><span class="sw" style="background:#1F1D1A"></span>
+        </div>
+        <span>Washi · Vermilion · Pine · 15.1:1</span>
+      </div>
+    </div>
+
+    <!-- AFTER 2: SUMI & YAMABUKI GOLD -->
+    <div class="browser sumi">
+      <div class="chrome">
+        <div class="dots"><span class="dot" style="background:#E8B04B"></span><span class="dot" style="background:#7FB5A4"></span><span class="dot" style="background:#57524A"></span></div>
+        <span>AFTER · SUMI &amp; GOLD (DARK)</span>
+        <span class="badge">MIN 6.82:1 PASS</span>
+      </div>
+      <div class="app">
+        <div class="sidebar">
+          <div class="brand"><span class="brand-mark" style="background:#E8B04B"></span>SplitRent</div>
+          <div class="nav-item active">Overview</div>
+          <div class="nav-item">Bills</div>
+          <div class="nav-item">Roommates</div>
+          <div class="nav-item">Reminders</div>
+        </div>
+        <div class="main">
+          <div class="topbar">
+            <div class="page-title">October Ledger</div>
+            <div class="cta">Send Reminder</div>
+          </div>
+          <div class="hero-strip">
+            <div>
+              <div class="kpi-label">MONTHLY TOTAL</div>
+              <div class="kpi-val">$2,400.00</div>
+            </div>
+            <div class="delta">Paired Dark Mode</div>
+          </div>
+          <div class="kpis">
+            <div class="kpi-card"><div class="kpi-label muted">Collected</div><div class="num">$1,600</div></div>
+            <div class="kpi-card"><div class="kpi-label muted">Pending</div><div class="num" style="color:#E8B04B">$800</div></div>
+          </div>
+          <div class="chart-box">
+            <div class="chart-head"><span>On-time Payments</span><span style="color:#7FB5A4">96% streak</span></div>
+            <svg viewBox="0 0 240 58" width="100%" height="58">
+              <defs><linearGradient id="sFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E8B04B" stop-opacity=".28"/><stop offset="100%" stop-color="#E8B04B" stop-opacity="0"/></linearGradient></defs>
+              <polygon fill="url(#sFill)" points="4,56 4,44 48,36 96,38 144,22 192,24 236,10 236,56"/>
+              <polyline fill="none" stroke="#E8B04B" stroke-width="2.5" points="4,44 48,36 96,38 144,22 192,24 236,10"/>
+              <circle cx="236" cy="10" r="4" fill="#7FB5A4"/>
+            </svg>
+            <div class="rows">
+              <div class="trow"><span>Maya · Rent + Fiber</span><span style="color:#6ED4A0;font-weight:700">Paid</span></div>
+              <div class="trow"><span>Devon · Rent + Power</span><span style="color:#F2BD57;font-weight:700">Due in 2d</span></div>
+              <div class="trow"><span>Priya · Rent + Gas</span><span style="color:#F48A82;font-weight:700">Overdue</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="swatch-bar">
+        <div class="sws">
+          <span class="sw" style="background:#161513"></span><span class="sw" style="background:#E8B04B"></span>
+          <span class="sw" style="background:#7FB5A4"></span><span class="sw" style="background:#F2EDE4"></span>
+        </div>
+        <span>Sumi · Gold · Celadon · 15.8:1</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="cmd"><span>$</span> palette_tool.py scan . &amp;&amp; palette_tool.py show kyoto-vermilion --format css-dual | shadcn | tailwind</div>
+    <div class="repo">github.com/mustansirlokhandwala/prompt-craft</div>
+  </div>
+</body>
+</html>

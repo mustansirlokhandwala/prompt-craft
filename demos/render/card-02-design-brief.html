@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>design-brief X Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 1600px; height: 960px; overflow: hidden;
+      font-family: 'DM Sans', -apple-system, sans-serif;
+      background: radial-gradient(1200px 600px at 75% -10%, #F5EFE4 0%, #EAE3D6 55%, #DFD7C8 100%);
+      color: #211B16;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 44px 52px 36px;
+    }
+    .header { display: flex; justify-content: space-between; align-items: flex-end; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font: 600 13px 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase;
+      color: #9A3F18; background: rgba(181, 86, 43, .12); border: 1px solid rgba(181, 86, 43, .3);
+      padding: 6px 12px; border-radius: 999px; margin-bottom: 12px;
+    }
+    h1 {
+      font-family: 'Instrument Serif', Georgia, serif; font-weight: 400;
+      font-size: 56px; line-height: 1.03; color: #1E1712;
+    }
+    h1 em { color: #B5562B; font-style: italic; }
+    .sub { font-size: 17px; color: #5C5044; margin-top: 8px; max-width: 780px; }
+    .pill-stat {
+      font: 600 13px 'JetBrains Mono', monospace; color: #2B2118;
+      background: rgba(255,255,255,.65); border: 1px solid rgba(43,33,24,.15);
+      padding: 9px 14px; border-radius: 10px;
+    }
+
+    .stage { display: grid; grid-template-columns: 1fr 1.15fr; gap: 30px; margin: 24px 0 20px; flex: 1; }
+    .browser {
+      border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: 0 24px 58px rgba(33,27,22,.16);
+      border: 1px solid rgba(33,27,22,.12);
+    }
+    .browser.after {
+      box-shadow: 0 32px 72px rgba(43,33,24,.24), 0 0 0 1px rgba(181, 86, 43, .32);
+    }
+    .chrome {
+      height: 40px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between;
+      font: 600 11.5px 'JetBrains Mono', monospace;
+    }
+    .dots { display: flex; gap: 6px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; }
+    .tag-bad { background: #FEE2E2; color: #B91C1C; padding: 3px 9px; border-radius: 999px; }
+    .tag-good { background: #2C4A3E; color: #FFFDF9; padding: 3px 10px; border-radius: 999px; }
+
+    /* BEFORE: VAGUE AI SLOP */
+    .before { background: #FFFFFF; }
+    .before .chrome { background: #F1F5F9; color: #64748B; border-bottom: 1px solid #E2E8F0; }
+    .slop-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 24px; border-bottom: 1px solid #E2E8F0; font-size: 13px; color: #64748B;
+    }
+    .slop-hero {
+      background: linear-gradient(125deg, #4F46E5 0%, #9333EA 55%, #EC4899 100%);
+      color: #FFFFFF; text-align: center; padding: 44px 28px;
+    }
+    .slop-hero h2 { font-size: 30px; font-weight: 800; margin-bottom: 10px; }
+    .slop-hero p { font-size: 14px; color: #E0E7FF; max-width: 440px; margin: 0 auto 20px; line-height: 1.5; }
+    .slop-btn {
+      display: inline-block; background: #FFFFFF; color: #4F46E5;
+      font-weight: 700; font-size: 13px; padding: 10px 22px; border-radius: 999px;
+    }
+    .slop-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 24px; flex: 1; align-content: start; }
+    .slop-card {
+      background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px;
+      padding: 18px 14px; text-align: center;
+    }
+    .slop-card .ico { font-size: 24px; margin-bottom: 8px; }
+    .slop-card h3 { font-size: 14px; font-weight: 700; color: #1E293B; margin-bottom: 6px; }
+    .slop-card p { font-size: 12px; color: #94A3B8; line-height: 1.45; }
+    .flaws {
+      padding: 12px 18px; background: #FEF2F2; border-top: 1px solid #FECACA;
+      display: flex; gap: 10px; flex-wrap: wrap;
+      font: 600 11.5px 'JetBrains Mono', monospace; color: #991B1B;
+    }
+
+    /* AFTER: DESIGN-BRIEF DIRECTION C (WARM & HUMAN) */
+    .after { background: #FBF6EE; color: #2B2118; }
+    .after .chrome { background: #F2E9DB; color: #66594B; border-bottom: 1px solid #DDD0BE; }
+    .ed-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 32px; border-bottom: 1px solid #E8DEC9;
+    }
+    .ed-logo { font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 20px; color: #2B2118; letter-spacing: -0.02em; }
+    .ed-links { display: flex; gap: 22px; font-size: 13px; font-weight: 600; color: #66594B; }
+    .ed-hero {
+      display: grid; grid-template-columns: 1.12fr 1fr; gap: 28px;
+      padding: 28px 32px 22px; align-items: center; flex: 1;
+    }
+    .ed-kicker {
+      font: 600 11.5px 'JetBrains Mono', monospace; letter-spacing: .09em; text-transform: uppercase;
+      color: #B5562B; margin-bottom: 10px;
+    }
+    .ed-hero h2 {
+      font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 40px;
+      line-height: 1.08; letter-spacing: -0.02em; color: #2B2118; margin-bottom: 14px;
+    }
+    .ed-hero h2 em { font-style: italic; font-weight: 500; color: #B5562B; }
+    .ed-lead { font-size: 15px; line-height: 1.55; color: #5C4F42; margin-bottom: 22px; }
+    .ed-actions { display: flex; align-items: center; gap: 16px; }
+    .ed-cta {
+      background: #B5562B; color: #FFFDF9; font-weight: 700; font-size: 14px;
+      padding: 12px 22px; border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(181, 86, 43, .28);
+    }
+    .ed-hours { font-size: 13px; color: #66594B; font-weight: 500; }
+
+    .photo-frame {
+      position: relative; border-radius: 14px; overflow: hidden; height: 290px;
+      border: 1px solid #DDD0BE; box-shadow: 0 18px 36px rgba(43,33,24,.16);
+    }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-caption {
+      position: absolute; bottom: 10px; left: 10px; right: 10px;
+      background: rgba(251, 246, 238, .92); backdrop-filter: blur(8px);
+      padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(43,33,24,.1);
+      display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: #2B2118;
+    }
+
+    .bake-board {
+      margin: 0 32px 18px; padding: 14px 18px; border-radius: 12px;
+      background: #F2E9DB; border: 1px solid #DDD0BE;
+      display: grid; grid-template-columns: 110px repeat(3, 1fr); align-items: center; gap: 12px;
+    }
+    .bake-board .lbl { font: 700 11px 'JetBrains Mono', monospace; text-transform: uppercase; color: #B5562B; letter-spacing: .06em; }
+    .bake-item strong { display: block; font-size: 13.5px; color: #2B2118; }
+    .bake-item span { font-size: 12px; color: #66594B; }
+
+    .wins {
+      padding: 12px 20px; background: #EFE5D5; border-top: 1px solid #DDD0BE;
+      display: flex; justify-content: space-between;
+      font: 600 11.5px 'JetBrains Mono', monospace; color: #2C4A3E;
+    }
+
+    .footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 20px; border-radius: 12px;
+      background: rgba(43,33,24,.07); border: 1px solid rgba(43,33,24,.12);
+      font: 500 14px 'JetBrains Mono', monospace; color: #3D3127;
+    }
+    .footer span.accent { color: #9A3F18; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div class="eyebrow">prompt-craft · design-brief</div>
+      <h1>Same model. Only difference: a <em>240-token</em> design brief.</h1>
+      <p class="sub">Offers 3 tailored visual directions, locks exact hex contrast, typography, 8px spacing, and UI states before a single line of code is written.</p>
+    </div>
+    <div class="pill-stat">Fraunces + DM Sans · 4.51:1 AA · 0 Lorem Ipsum</div>
+  </div>
+
+  <div class="stage">
+    <!-- BEFORE -->
+    <div class="browser before">
+      <div class="chrome">
+        <div class="dots"><span class="dot" style="background:#EF4444"></span><span class="dot" style="background:#F59E0B"></span><span class="dot" style="background:#22C55E"></span></div>
+        <span>PROMPT: "make a bakery site, make it look good"</span>
+        <span class="tag-bad">AI TEMPLATE</span>
+      </div>
+      <div class="slop-nav">
+        <strong style="color:#1E293B">MyBakery</strong>
+        <span>Home &nbsp;&nbsp; About &nbsp;&nbsp; Contact</span>
+      </div>
+      <div class="slop-hero">
+        <h2>Welcome to Our Amazing Bakery! 🚀</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Elevate your mornings with our seamless artisan baked excellence.</p>
+        <div class="slop-btn">Get Started Today</div>
+      </div>
+      <div class="slop-cards">
+        <div class="slop-card"><div class="ico">🍞</div><h3>Fresh Ingredients</h3><p>Quality baked goods crafted with passion daily.</p></div>
+        <div class="slop-card"><div class="ico">✨</div><h3>Amazing Taste</h3><p>Unforgettable flavors your whole family loves.</p></div>
+        <div class="slop-card"><div class="ico">⚡</div><h3>Fast Service</h3><p>Order online for quick and easy pickup.</p></div>
+      </div>
+      <div class="flaws">
+        <span>✗ Purple-pink gradient cliché</span>
+        <span>✗ Lorem ipsum &amp; emojis</span>
+        <span>✗ 3 identical centered cards</span>
+      </div>
+    </div>
+
+    <!-- AFTER -->
+    <div class="browser after">
+      <div class="chrome">
+        <div class="dots"><span class="dot" style="background:#B5562B"></span><span class="dot" style="background:#C9934B"></span><span class="dot" style="background:#2C4A3E"></span></div>
+        <span>AFTER DESIGN-BRIEF · DIRECTION C: WARM &amp; HUMAN</span>
+        <span class="tag-good">BRIEF-DRIVEN</span>
+      </div>
+      <div class="ed-nav">
+        <div class="ed-logo">Hearth &amp; Grain</div>
+        <div class="ed-links"><span>Morning Bake</span><span>Pre-Order</span><span>42 Harvard St</span></div>
+      </div>
+      <div class="ed-hero">
+        <div>
+          <div class="ed-kicker">BROOKLINE · OUT OF THE OVEN AT 7 AM</div>
+          <h2>Bread baked this morning, <em>two streets from you.</em></h2>
+          <p class="ed-lead">Naturally leavened country sourdough, brown-butter cardamom knots, and stone-milled rye — baked in small batches until sold out.</p>
+          <div class="ed-actions">
+            <div class="ed-cta">Order ahead</div>
+            <div class="ed-hours">Tue–Sun · 7am – 2pm</div>
+          </div>
+        </div>
+        <div class="photo-frame">
+          <img src="bakery-hero.jpg" alt="Freshly baked artisan country sourdough and cardamom knots">
+          <div class="photo-caption">
+            <span>Sourdough &amp; Cardamom</span>
+            <span style="color:#B5562B;white-space:nowrap">7:00 AM batch</span>
+          </div>
+        </div>
+      </div>
+      <div class="bake-board">
+        <div class="lbl">Today's Bake</div>
+        <div class="bake-item"><strong>Country Sourdough</strong><span>$9 · 36-hour ferment</span></div>
+        <div class="bake-item"><strong>Cardamom Knot</strong><span>$5 · pearl sugar</span></div>
+        <div class="bake-item"><strong>Seeded Danish Rye</strong><span>$10 · toasted fennel</span></div>
+      </div>
+      <div class="wins">
+        <span>✓ 1 clear focal point</span>
+        <span>✓ Verified 4.51:1 accent (#B5562B)</span>
+        <span>✓ Real copy + {{user slots}}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div><span class="accent">3 directions → 1 spec → 7-point QA checklist</span> · Works in Claude Code, Antigravity, Cursor &amp; Codex</div>
+    <div style="color:#66594B">github.com/mustansirlokhandwala/prompt-craft</div>
+  </div>
+</body>
+</html>

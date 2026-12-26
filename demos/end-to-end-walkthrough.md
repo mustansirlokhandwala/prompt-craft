@@ -84,7 +84,7 @@ Cheaper option: pass only src/split_bill.py and tests/ (~1.8k in) → ~15k total
 
 Instead of *"make a landing page, make it look good"*, `design-brief` proposes 3 directions (**A. Calm Editorial**, **B. Bold Product**, **C. Warm & Human**), the user picks **A**, and the brief locks typography, 12-column grid, 8px spacing, focus/error/empty states, ≥44px mobile tap targets, and verified hex contrast before any HTML/CSS is generated.
 
-See [`demos/assets/design-brief-before-after.svg`](assets/design-brief-before-after.svg).
+See [`demos/assets/x-02-design-brief.png`](assets/x-02-design-brief.png).
 
 ---
 
