@@ -1,6 +1,6 @@
 {
   "name": "prompt-craft",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Eight agentic skills: fix weak prompts, budget tokens, shape rough ideas, design well without design skills, swap app color themes with Japanese palettes, write clear replies, test real use cases with coverage, and check market fit before you build.",
   "author": {
     "name": "mustansirlokhandwala"

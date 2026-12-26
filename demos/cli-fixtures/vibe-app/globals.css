@@ -1,0 +1,13 @@
+/* Sample vibe-coded globals.css with default shadcn/ui slate + blue */
+:root {
+  --background: 0 0% 100%;
+  --foreground: 222.2 84% 4.9%;
+  --primary: 221.2 83.2% 53.3%;
+  --primary-foreground: 210 40% 98%;
+  --ring: oklch(0.62 0.21 255);
+}
+
+.hero-banner {
+  background: linear-gradient(90deg, #3b82f6, #7c3aed);
+  color: #ffffff;
+}
